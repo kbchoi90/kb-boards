@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>능인중3 영어 1학기</title>
+<meta name="theme-color" content="#F4F5F8" />
+<meta name="apple-mobile-web-app-title" content="능인중3 영어" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" sizes="180x180" href="eng3-icon.png" />
+<link rel="icon" type="image/png" href="eng3-icon.png" />
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #242B48;
+    --on-key: #FFFFFF;
+    --ok: #0B6B34;
+    --ok-bg: #E7F5EC;
+    --bad: #B42318;
+    --bad-bg: #FDECEA;
+    --warn: #8A5A00;
+    --warn-bg: #FFF4DB;
+    --s1: #2F6FEB;
+    --s2: #0E8F7E;
+    --s3: #7C4DDB;
+    --s4: #C25E1E;
+    --shadow: 0 8px 28px rgb(0 0 0 / .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --ok: #6EE7A0;
+      --ok-bg: rgb(110 231 160 / .15);
+      --bad: #FF9B91;
+      --bad-bg: rgb(255 155 145 / .15);
+      --warn: #FFD166;
+      --warn-bg: rgb(255 209 102 / .15);
+      --s1: #7AA7FF;
+      --s2: #4FD1C0;
+      --s3: #B69CFF;
+      --s4: #F0A06A;
+      --shadow: 0 8px 28px rgb(0 0 0 / .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.5;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-appearance: none; appearance: none; text-align: inherit; }
+  button:disabled { cursor: default; }
+  button:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .glyph { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
+  .of { color: var(--quiet); font-weight: 500; font-size: .78em; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex: none; }
+  .muted { color: var(--quiet); }
+  [hidden] { display: none !important; }
+
+  .app { max-width: 720px; margin: 0 auto; padding: 0 16px calc(28px + env(safe-area-inset-bottom)); }
+  .screen-exam .app { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+  .card { background: var(--card); border-radius: 20px; padding: 16px; }
+  .ctitle { font-size: 14px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+
+  /* 피클 앱의 떠 있는 상단 바가 safe-area 아래 약 60px까지 내려와 화면을 덮는다. */
+  .home-head { padding: calc(20px + env(safe-area-inset-top, 0px)) 2px 10px; }
+  .home-head h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+  .home-head .sub { margin: 5px 0 0; font-size: 12.5px; color: var(--quiet); line-height: 1.5; }
+  .sumcard { padding: 12px; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .stat { text-align: center; padding: 2px; }
+  .stat .sv { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .stat .sl { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .wrongbtn { margin-top: 10px; width: 100%; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--fill); display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700; transition: transform .12s ease-out; }
+  .wrongbtn:active { transform: scale(.98); }
+  .wb-left { display: inline-flex; align-items: center; gap: 8px; }
+  .wb-right { display: inline-flex; align-items: center; gap: 2px; color: var(--quiet); font-weight: 600; font-size: 13px; }
+  .yearlist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .ycard { position: relative; padding: 0; border-radius: 15px; min-width: 0; }
+  .ycard-main { width: 100%; display: block; padding: 10px 10px 9px; text-align: left; border-radius: 15px; transition: transform .12s ease-out; }
+  .ycard-main:active { transform: scale(.97); }
+  .ycard.has-reset .ytop { padding-right: 24px; gap: 3px; }
+  .yreset { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; color: var(--quiet); }
+  .yreset-ico { width: 24px; height: 24px; border-radius: 999px; background: var(--fill); display: grid; place-items: center; transition: transform .12s ease-out; }
+  .yreset-ico .glyph { width: 14px; height: 14px; }
+  .yreset:active .yreset-ico { transform: scale(.9); }
+  .ytop { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+  .yr { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; flex: none; }
+  .kind { font-size: 9.5px; font-weight: 700; color: var(--quiet); background: var(--fill); padding: 2px 5px; border-radius: 999px; line-height: 1.3; white-space: nowrap; flex: none; }
+  .kind.extra { color: var(--warn); background: var(--warn-bg); }
+  .ysub { font-size: 10.5px; color: var(--quiet); font-weight: 600; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .count { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; flex: none; line-height: 1.35; }
+  .bar { height: 6px; border-radius: 999px; background: var(--fill); overflow: hidden; margin: 11px 0 10px; }
+  .ycard .bar { height: 4px; margin: 7px 0 6px; }
+  .bar i { display: block; height: 100%; background: var(--key); border-radius: 999px; transition: width .2s ease-out; }
+  .ymeta { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; min-height: 18px; }
+  .ytags { display: flex; align-items: center; justify-content: flex-end; gap: 3px; flex-wrap: wrap; min-width: 0; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+  .ycard .tag { font-size: 10px; padding: 2px 5px; gap: 2px; line-height: 1.45; }
+  .tag.ok { background: var(--ok-bg); color: var(--ok); }
+  .tag.bad { background: var(--bad-bg); color: var(--bad); }
+  .footnote { font-size: 12px; color: var(--quiet); margin: 12px 4px 0; line-height: 1.55; }
+
+  .topbar { display: flex; align-items: center; gap: 10px; padding: calc(14px + env(safe-area-inset-top, 0px)) 0 10px; min-height: 56px; }
+  .backbtn { flex: none; min-height: 44px; padding: 0 12px 0 8px; border-radius: 999px; background: var(--fill); display: inline-flex; align-items: center; gap: 1px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: transform .12s ease-out; }
+  .backbtn:active { transform: scale(.94); }
+  .topmid { flex: 1; min-width: 0; }
+  .toptitle { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topsub { font-size: 12.5px; color: var(--quiet); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .spacer { width: 44px; flex: none; }
+
+  .modebar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .seg { display: flex; flex: 1; min-width: 0; background: var(--fill); border-radius: 999px; padding: 2px; }
+  .seg button { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 10px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--quiet); text-align: center; white-space: nowrap; transition: background-color .14s ease-out, color .14s ease-out, transform .12s ease-out; }
+  .seg button:active { transform: scale(.97); }
+  .seg button.on { background: var(--key); color: var(--on-key); }
+  .pill { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--fill); font-size: 13px; font-weight: 700; white-space: nowrap; transition: transform .12s ease-out; }
+  .pill:active { transform: scale(.96); }
+  .pill.primary { background: var(--key); color: var(--on-key); }
+  .pill[disabled] { opacity: .4; }
+  .pill.reset { padding: 0 12px; }
+  .donebar { flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px 0 14px; background: var(--fill); border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .donebar button { min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 700; }
+
+  .qcard { padding: 18px 16px 20px; }
+  .qmeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .subj-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); min-width: 0; }
+  .qno { font-size: 12px; font-weight: 700; color: var(--quiet); flex: none; }
+  .stem { font-size: 16.5px; font-weight: 600; line-height: 1.62; letter-spacing: -0.01em; white-space: pre-line; margin: 0 0 14px; }
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 15px; line-height: 1.5; font-weight: 500; transition: transform .12s ease-out, background-color .14s ease-out, color .14s ease-out; }
+  .opt:active:not(:disabled) { transform: scale(.985); }
+  .opt .mark { flex: none; font-size: 16px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+  .opt .otx { flex: 1; min-width: 0; }
+  .opt .ico { display: none; align-self: center; }
+  .opt.selected { background: var(--key); color: var(--on-key); }
+  .opt.selected .mark { color: var(--on-key); }
+  .opt.correct { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .opt.correct .mark { color: var(--ok); }
+  .opt.correct .ico { display: inline-block; }
+  .opt.wrong { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+  .opt.wrong .mark { color: var(--bad); }
+  .opt.wrong .ico { display: inline-block; }
+  .feedback { display: flex; align-items: center; gap: 6px; margin-top: 13px; font-size: 14px; font-weight: 700; }
+  .feedback.ok { color: var(--ok); }
+  .feedback.bad { color: var(--bad); }
+  .feedback.muted { color: var(--quiet); font-weight: 600; font-size: 13px; }
+
+  .navbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--ground); background: color-mix(in srgb, var(--ground) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  .navbar-inner { max-width: 688px; margin: 0 auto; display: flex; gap: 8px; }
+  .navbtn { flex: 1; min-height: 48px; border-radius: 14px; background: var(--card); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 3px; transition: transform .12s ease-out; }
+  .navbtn:active:not(:disabled) { transform: scale(.97); }
+  .navbtn.mid { flex: 1.15; gap: 5px; }
+  .navbtn.primary { background: var(--key); color: var(--on-key); }
+  .navbtn[disabled] { opacity: .32; }
+
+  .sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / .38); animation: fadein .15s ease-out; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--card); border-radius: 22px 22px 0 0; box-shadow: var(--shadow); padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 88vh; overflow-y: auto; animation: slideup .18s ease-out; }
+  .sheet-inner { max-width: 688px; margin: 0 auto; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sheet-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin: 0; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--fill); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: transform .12s ease-out; }
+  .chip:active { transform: scale(.96); }
+  .chip.on { background: var(--key); color: var(--on-key); }
+  .qgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+  .gnum { min-height: 44px; border-radius: 12px; background: var(--fill); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: transform .12s ease-out; }
+  .gnum:active { transform: scale(.95); }
+  .gnum.correct { background: var(--ok-bg); color: var(--ok); }
+  .gnum.wrong { background: var(--bad-bg); color: var(--bad); }
+  .gnum.picked { background: var(--key); color: var(--on-key); }
+  .gnum.cur { box-shadow: inset 0 0 0 2px var(--key); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 12px; color: var(--quiet); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .lg { width: 10px; height: 10px; border-radius: 4px; background: var(--fill); display: inline-block; }
+  .lg.ok { background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--ok); }
+  .lg.bad { background: var(--bad-bg); box-shadow: inset 0 0 0 1px var(--bad); }
+  .lg.picked { background: var(--key); }
+  .bigbtn { width: 100%; min-height: 50px; border-radius: 14px; padding: 12px 14px; background: var(--fill); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; transition: transform .12s ease-out; }
+  .bigbtn:active { transform: scale(.98); }
+  .bigbtn[disabled] { opacity: .4; }
+  .bigbtn.primary { background: var(--key); color: var(--on-key); }
+  .bigbtn + .bigbtn { margin-top: 8px; }
+  .sheet .bigbtn { margin-top: 14px; }
+  .sheet-note { font-size: 13px; color: var(--quiet); margin: 8px 2px 4px; line-height: 1.55; }
+  .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .sheet-actions .bigbtn { margin-top: 0; }
+
+  .bcard { background: linear-gradient(135deg, #1E2642 0%, #2A355C 55%, #3B4A7C 100%); color: #fff; border-radius: 20px; padding: 20px 18px 18px; overflow: hidden; margin-bottom: 12px; }
+  .brow { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .bcard .big { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+  .bcard .big span { font-size: 20px; font-weight: 600; margin-left: 2px; opacity: .85; }
+  .bcard .bcap { margin-top: 10px; font-size: 13px; color: rgb(255 255 255 / .78); line-height: 1.5; }
+  .statustag { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; flex: none; margin-top: 6px; }
+  .statustag.pass { background: #FFFFFF; color: #111214; }
+  .statustag.fail { background: rgb(255 255 255 / .2); color: #FFFFFF; }
+  .note { font-size: 12px; color: var(--quiet); margin: 10px 2px 0; }
+  .result .card { margin-bottom: 12px; }
+  .actions { margin-top: 4px; }
+  .linkrow { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .linkbtn { min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--quiet); display: inline-flex; align-items: center; }
+
+  .wgroup { margin-top: 12px; padding: 14px; }
+  .wgroup-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px 4px; }
+  .wgroup-head .ctitle { margin: 0; font-size: 15px; }
+  .wgroup-r { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+  .wcount { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .wnote-tools { display: flex; justify-content: flex-end; margin: 2px 0 0; }
+  .wreset { flex: none; min-height: 44px; padding: 0 13px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; transition: transform .12s ease-out; }
+  .wreset:active { transform: scale(.96); }
+  .wreset.ground { background: var(--card); }
+  .wrow { display: block; width: 100%; margin-top: 8px; padding: 12px 14px 11px; border-radius: 12px; background: var(--fill); transition: transform .12s ease-out; }
+  .wrow:active { transform: scale(.985); }
+  .wtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .wnum { font-size: 12px; font-weight: 700; color: var(--quiet); flex: none; }
+  .wstem { font-size: 14.5px; font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+  .wans { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--bad); display: flex; align-items: center; gap: 4px; }
+  .wans .arrow { color: var(--quiet); font-weight: 600; }
+  .empty { text-align: center; padding: 36px 18px; }
+  .empty h2 { font-size: 17px; font-weight: 800; margin: 0 0 6px; }
+  .empty p { font-size: 13.5px; color: var(--quiet); margin: 0 0 16px; line-height: 1.55; }
+  .empty .bigbtn { max-width: 260px; margin: 0 auto; }
+  .review .qcard { margin-top: 2px; }
+  .review-actions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .review-actions .bigbtn + .bigbtn { margin-top: 0; }
+
+  .screen.home .app, .screen.summary .app, .screen.subject .app, .screen.flash .app, .screen.wrongnote .app { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--ground); background: color-mix(in srgb, var(--ground) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+  .tabbar-inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .tabbtn { min-height: 52px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11.5px; font-weight: 700; color: var(--quiet); transition: transform .12s ease-out, background-color .14s ease-out; }
+  .tabbtn:active { transform: scale(.96); }
+  .tabbtn.on { color: var(--text); background: var(--fill); }
+  .tabbtn .glyph { width: 22px; height: 22px; }
+
+  .summary-head { padding: calc(20px + env(safe-area-inset-top, 0px)) 2px 12px; }
+  .summary-head h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin: 0; }
+  .summary-head .sub { margin: 6px 0 0; font-size: 13px; color: var(--quiet); }
+  .searchwrap { position: relative; margin: 0 0 12px; }
+  .searchbox { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--card); color: var(--text); font-size: 15px; font-family: inherit; padding: 0 46px 0 42px; -webkit-appearance: none; appearance: none; }
+  .searchbox::placeholder { color: var(--faint); }
+  .searchbox:focus { outline: 2px solid var(--key); outline-offset: -2px; }
+  .searchbox::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  .searchicon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--quiet); display: flex; pointer-events: none; }
+  .searchclear { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--quiet); border-radius: 999px; }
+  .overallcard { margin-bottom: 12px; }
+  .overallcard .bar { margin: 10px 0 8px; }
+  .overallnote { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+  .sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 2px 8px; }
+  .sechead h2 { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+  .sechead .cnt { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .donebtn { min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill); font-size: 12.5px; font-weight: 700; color: var(--quiet); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: transform .12s ease-out; }
+  .donebtn:active { transform: scale(.96); }
+  .donebtn.on { background: var(--ok-bg); color: var(--ok); }
+  .tablecard + .tablecard, .tablecard + .themecard, .themecard + .tablecard { margin-top: 10px; }
+  .tctitle { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; margin: 0; line-height: 1.35; }
+  .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+  .badge.hot { background: var(--key); color: var(--on-key); }
+  .badge.high { background: var(--fill); color: var(--text); }
+  .badge.mid { background: var(--fill); color: var(--quiet); }
+  .badge.up { background: var(--warn-bg); color: var(--warn); }
+  .one { font-size: 14.5px; font-weight: 600; line-height: 1.6; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .ptlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .ptlist li { position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.62; }
+  .ptlist li::before { content: ''; position: absolute; left: 2px; top: .68em; width: 5px; height: 5px; border-radius: 999px; background: var(--quiet); }
+  .tipbox { margin-top: 11px; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 12.5px; line-height: 1.55; }
+  .tiplabel { font-weight: 800; margin-right: 3px; }
+  .cardfoot { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 11px; flex-wrap: wrap; }
+  .freq { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .kwtags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .kwtag { font-size: 10.5px; color: var(--quiet); background: var(--fill); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+  .tablecard .tctitle { margin-bottom: 2px; }
+  .tblrows { margin: 4px 0 0; }
+  .tblhead { margin: 8px 2px 0; font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .tblhead .tblhd { color: var(--faint); }
+  .crow { padding: 11px 2px 10px; border-bottom: 1px solid var(--fill); min-width: 0; }
+  .crow:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .crow-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+  .crow-k { flex: 1 1 auto; min-width: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+  .crow-chip { flex: none; margin-left: auto; max-width: 100%; font-size: 13.5px; font-weight: 800; line-height: 1.4; padding: 2px 9px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  .crow-chip.plain { background: var(--fill); color: var(--quiet); }
+  .crow-val { margin: 5px 2px 0; font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+  .crow-line { margin: 5px 2px 0; font-size: 13px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .crow-lb { display: inline-block; font-size: 11px; font-weight: 800; color: var(--quiet); background: var(--fill); padding: 1px 6px; border-radius: 6px; margin-right: 6px; vertical-align: 1px; white-space: nowrap; }
+  .tnote { font-size: 12px; color: var(--quiet); margin: 10px 0 0; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .subject-progress { margin-bottom: 12px; }
+  .subject-progress .bar { margin: 10px 0 8px; }
+  .flashcard { width: 100%; min-height: 230px; border-radius: 20px; background: var(--card); padding: 22px 18px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; transition: transform .12s ease-out; }
+  .flashcard:active { transform: scale(.985); }
+  .flashcard .fside { font-size: 12px; font-weight: 800; color: var(--quiet); }
+  .flashcard .fq { font-size: 19px; font-weight: 700; line-height: 1.5; letter-spacing: -0.01em; }
+  .flashcard .fa { font-size: 17px; font-weight: 600; line-height: 1.65; white-space: pre-line; }
+  .flashcard.flipped { background: var(--key); color: var(--on-key); }
+  .flashcard.flipped .fside { color: var(--on-key); opacity: .72; }
+  .flashhint { font-size: 12px; color: var(--quiet); margin: 8px 2px 0; text-align: center; }
+  .flashtoast { font-size: 13px; font-weight: 700; color: var(--ok); text-align: center; margin: 8px 0 0; min-height: 20px; }
+  .flashmeta { text-align: center; font-size: 12.5px; color: var(--quiet); margin: 6px 0 0; }
+  .flashactions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .flashactions .bigbtn { margin-top: 0; }
+  .flashnav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-top: 8px; }
+  .flashpos { font-size: 13px; font-weight: 800; text-align: center; min-width: 64px; }
+  .searchmeta { font-size: 13px; font-weight: 700; margin: 4px 2px 10px; }
+  .searchmeta .q { color: var(--quiet); font-weight: 600; }
+  .resultcard .tctitle { margin-bottom: 4px; }
+  .fca { margin-top: 4px; font-size: 13.5px; font-weight: 600; white-space: pre-line; }
+  .qline { font-size: 14px; font-weight: 700; line-height: 1.5; }
+  mark.hl { background: var(--warn-bg); color: var(--text); border-radius: 3px; padding: 0 1px; }
+  .suggestrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .suggest { min-height: 44px; padding: 0 12px; border-radius: 999px; background: var(--fill); font-size: 13px; font-weight: 700; }
+  .suggest:active { transform: scale(.96); }
+
+  .subjgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .subjcard { display: flex; flex-direction: column; padding: 0; overflow: hidden; margin-bottom: 0; min-width: 0; border-radius: 18px; }
+  .subjbtn { flex: 1; display: block; width: 100%; padding: 12px 12px 8px; text-align: left; border-radius: 18px 18px 0 0; transition: background-color .12s ease-out; }
+  .subjbtn:active { background: var(--fill); }
+  .subjtop { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .subjs { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--quiet); min-width: 0; white-space: nowrap; }
+  .subjpct { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; flex: none; line-height: 1.25; }
+  .subjtitle { font-size: 15px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; margin-top: 2px; }
+  .subjbtn .bar { margin: 8px 0 6px; height: 5px; }
+  .subjmeta { font-size: 11px; color: var(--quiet); line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .subjfoot { display: flex; gap: 6px; padding: 0 10px 10px; }
+  .subjfoot .donebtn { flex: 1; min-width: 0; justify-content: center; padding: 0 6px; min-height: 44px; font-size: 11.5px; gap: 3px; }
+  .subjfoot .donebtn .glyph { width: 15px; height: 15px; }
+
+  .fcgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .fctile { display: block; width: 100%; min-width: 0; padding: 9px 10px; border-radius: 15px; text-align: left; transition: transform .12s ease-out; }
+  .fctile:active { transform: scale(.97); }
+  .fctop { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+  .fcsubj { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+  .fcpct { font-size: 12px; font-weight: 800; }
+  .fcname { font-size: 12.5px; font-weight: 700; line-height: 1.3; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .fctile .bar { height: 4px; margin: 6px 0 5px; }
+  .fcmeta { font-size: 10.5px; color: var(--quiet); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .cardgrid, .tblgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ctile, .ttile { position: relative; display: flex; padding: 0; min-width: 0; border-radius: 15px; }
+  .ctile-main, .ttile-main { display: block; flex: 1; width: 100%; min-width: 0; min-height: 84px; padding: 9px; text-align: left; border-radius: 15px; transition: transform .12s ease-out; }
+  .ctile-main:active, .ttile-main:active { transform: scale(.97); }
+  .tiletop { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .ctile .tiletop { padding-right: 16px; }
+  .tcno { font-size: 11px; font-weight: 800; color: var(--quiet); flex: none; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .ctile .badge { font-size: 9px; padding: 2px 4px; line-height: 1.4; flex: none; }
+  .ttsubj { display: inline-flex; align-items: center; gap: 3px; font-size: 9.5px; font-weight: 700; color: var(--quiet); min-width: 0; white-space: nowrap; }
+  .ctile-title, .ttile-title { font-size: 12.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; }
+  .ctile.done .ctile-title { color: var(--quiet); }
+  .tilecheck { position: absolute; top: 8px; right: 8px; width: 17px; height: 17px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; }
+  .tilecheck .glyph { width: 11px; height: 11px; }
+  .subject-progress .subjintro { margin: 0 0 10px; }
+
+  .shmeta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+  .shsubj { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .shtitle { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.35; margin: 12px 2px 8px; }
+  .bigbtn.doneon { background: var(--ok-bg); color: var(--ok); }
+
+  /* 해설 상자 */
+  .exbox { margin-top: 12px; padding: 13px 14px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--fill); }
+  .exbox.compact { margin-top: 8px; padding: 11px 12px; border-radius: 12px; }
+  .exhead { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+  .exbadge { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--key); color: var(--on-key); letter-spacing: -0.01em; }
+  .excap { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .exwhy { margin: 0; font-size: 14px; line-height: 1.65; font-weight: 600; letter-spacing: -0.01em; white-space: pre-line; }
+  .exsec { margin-top: 11px; }
+  .exsub { font-size: 12px; font-weight: 800; color: var(--quiet); margin: 0 0 6px; letter-spacing: -0.01em; }
+  .extermlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .extermlist li { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 12.5px; line-height: 1.55; }
+  .extermlist b { flex: none; font-weight: 800; color: var(--text); background: var(--fill); padding: 1px 7px; border-radius: 7px; }
+  .extermlist span { flex: 1; min-width: 140px; color: var(--text); font-weight: 500; }
+  .excards { display: flex; flex-direction: column; gap: 6px; }
+  .excard { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 700; text-align: left; transition: transform .12s ease-out; }
+  .excard:active { transform: scale(.98); }
+  .excard .excard-t { flex: 1; min-width: 0; line-height: 1.35; }
+  .excard .excard-go { flex: none; font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .exchlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .exch { display: flex; align-items: flex-start; gap: 6px; padding: 7px 9px; border-radius: 10px; background: var(--fill); font-size: 12.5px; line-height: 1.55; }
+  .exchn { flex: none; font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--text); }
+  .exchtag { flex: none; min-width: 22px; text-align: center; font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 999px; line-height: 1.5; margin-top: 1px; }
+  .exchtag.o { background: var(--ok-bg); color: var(--ok); }
+  .exchtag.x { background: var(--bad-bg); color: var(--bad); }
+  .exchtx { flex: 1; min-width: 0; font-weight: 500; color: var(--text); }
+  .exch.ans { background: var(--ok-bg); box-shadow: inset 0 0 0 1.5px var(--ok); }
+  .exch.ans .exchtx { font-weight: 700; }
+  .exchans { flex: none; align-self: center; font-size: 11px; font-weight: 800; color: var(--ok); white-space: nowrap; }
+  .exbox.compact .exwhy { font-size: 13.5px; }
+  .exbox.compact .extermlist li { font-size: 12px; }
+  .exbox.compact .exsub { margin-bottom: 4px; }
+  .exbox.compact .exch { font-size: 12px; padding: 6px 8px; }
+  .exbox.compact .exchans { font-size: 10.5px; }
+  .witem { margin-top: 8px; }
+  .witem .wrow { margin-top: 0; }
+
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideup { from { transform: translateY(18px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="glyph-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-left" viewBox="0 0 24 24"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.3l2.8 2.8L16.2 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5M12 16.2v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24"><path d="M4 5.5c2.5-.8 5-.8 8 0v13c-3-.8-5.5-.8-8 0zM20 5.5c-2.5-.8-5-.8-8 0v13c3-.8 5.5-.8 8 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div id="app"></div>
+<script src="data.js"></script>
+<script src="summary.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.ENG_DATA;
+  var SETS = DATA.sets;
+  var BY_ID = {};
+  SETS.forEach(function (s) { BY_ID[s.id] = s; });
+  var MARKS = ['①', '②', '③', '④', '⑤'];
+  var TOTAL_Q = 0;
+  SETS.forEach(function (s) { TOTAL_Q += s.qs.length; });
+  var SUM = window.ENG_SUMMARY || { subjects: [], cards: [], tables: [], flashcards: [] };
+  var SUM_DONE_KEY = 'eng3_summary_done';
+  var FLASH_KEY = 'eng3_flashcards';
+  var STATES = {};
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function fmtExplain(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+  function setIdx(id) {
+    for (var i = 0; i < SETS.length; i++) { if (SETS[i].id === id) return i; }
+    return 0;
+  }
+  function colorOf(set) { return 'var(--s' + (setIdx(set.id) % 4 + 1) + ')'; }
+  function colorIdx(set) { return setIdx(set.id) % 4; }
+
+  /* ---------- storage ---------- */
+  function keyOf(id) { return 'eng3_set_' + id; }
+  function normalizeState(o) {
+    o = (o && typeof o === 'object') ? o : {};
+    return {
+      mode: o.mode === 'exam' ? 'exam' : 'study',
+      ans: (o.ans && typeof o.ans === 'object') ? o.ans : {},
+      graded: (o.graded && typeof o.graded === 'object') ? o.graded : {},
+      cleared: (o.cleared && typeof o.cleared === 'object') ? o.cleared : {},
+      submitted: !!o.submitted,
+      last: (o.last && typeof o.last === 'object') ? o.last : null
+    };
+  }
+  function getState(id) {
+    if (!STATES[id]) {
+      var raw = null;
+      try { raw = localStorage.getItem(keyOf(id)); } catch (e) {}
+      var parsed = null;
+      if (raw) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+      STATES[id] = normalizeState(parsed);
+    }
+    return STATES[id];
+  }
+  function saveState(id) {
+    try { localStorage.setItem(keyOf(id), JSON.stringify(getState(id))); } catch (e) {}
+  }
+  function readMap(key) {
+    var raw = null;
+    try { raw = localStorage.getItem(key); } catch (e) {}
+    if (!raw) return {};
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+  }
+  function writeMap(key, o) {
+    try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {}
+  }
+  function doneMap() { return readMap(SUM_DONE_KEY); }
+  function flashMap() { return readMap(FLASH_KEY); }
+
+  /* ---------- grading ---------- */
+  function summarize(set, st) {
+    var answered = 0, graded = 0, correct = 0, wrong = 0;
+    for (var i = 0; i < set.qs.length; i++) {
+      var q = set.qs[i], c = st.ans[q.id];
+      if (c) {
+        answered++;
+        if (st.graded[q.id]) {
+          graded++;
+          if (c === q.answer) correct++; else wrong++;
+        }
+      }
+    }
+    var per = Math.round(100 / set.qs.length);
+    return {
+      answered: answered, graded: graded, correct: correct, wrong: wrong,
+      unanswered: set.qs.length - answered, total: correct * per, per: per
+    };
+  }
+  function countWrong(set, st) {
+    var c = 0;
+    for (var i = 0; i < set.qs.length; i++) {
+      var q = set.qs[i], v = st.ans[q.id];
+      if (v && st.graded[q.id] && v !== q.answer && !st.cleared[q.id]) c++;
+    }
+    return c;
+  }
+  function totalWrong() {
+    var c = 0;
+    for (var i = 0; i < SETS.length; i++) c += countWrong(SETS[i], getState(SETS[i].id));
+    return c;
+  }
+  function hasRecord(st) {
+    return Object.keys(st.ans).length > 0 || !!st.submitted || !!st.last;
+  }
+  function homeStats() {
+    var answered = 0, graded = 0, correct = 0, wrong = 0;
+    for (var i = 0; i < SETS.length; i++) {
+      var st = getState(SETS[i].id);
+      var sm = summarize(SETS[i], st);
+      answered += sm.answered; graded += sm.graded; correct += sm.correct;
+      wrong += countWrong(SETS[i], st);
+    }
+    return {
+      answered: answered, graded: graded, correct: correct, wrong: wrong,
+      acc: graded ? Math.round(correct / graded * 100) : null
+    };
+  }
+
+  /* ---------- explanation ---------- */
+  function normKey(s) { return String(s).replace(/\s+/g, '').toLowerCase(); }
+  function cardById(id) {
+    for (var i = 0; i < SUM.cards.length; i++) { if (SUM.cards[i].id === id) return SUM.cards[i]; }
+    return null;
+  }
+  function relatedCards(q) {
+    var text = normKey(q.tag + ' ' + q.prompt + ' ' + q.choices.join(' '));
+    var scored = [];
+    for (var i = 0; i < SUM.cards.length; i++) {
+      var c = SUM.cards[i], sc = 0, kw = c.kw || [];
+      for (var k = 0; k < kw.length; k++) {
+        var nk = normKey(kw[k]);
+        if (nk && text.indexOf(nk) >= 0) sc += nk.length;
+      }
+      if (sc > 0) scored.push({ c: c, sc: sc });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    var out = [];
+    for (var j = 0; j < scored.length && out.length < 2; j++) out.push(scored[j].c);
+    return out;
+  }
+  function explainBoxHtml(q, compact) {
+    var cards = relatedCards(q);
+    var h = '<div class="exbox' + (compact ? ' compact' : '') + '">';
+    h += '<div class="exhead"><span class="exbadge">해설</span><span class="excap">한 줄 핵심 + 보기별 풀이</span></div>';
+    h += '<p class="exwhy">' + fmtExplain(q.easyExplain) + '</p>';
+    if (q.choiceExplains && q.choiceExplains.length) {
+      h += '<div class="exsec"><div class="exsub">보기별 풀이 (①~⑤) — 왜 맞고 왜 틀린지</div><ul class="exchlist">';
+      for (var ci = 0; ci < q.choiceExplains.length; ci++) {
+        var ch = q.choiceExplains[ci];
+        var isO = ch.ox === 'O';
+        var isAns = ci === q.answer;
+        h += '<li class="exch' + (isAns ? ' ans' : '') + '">' +
+          '<span class="exchn">' + MARKS[ci] + '</span>' +
+          '<span class="exchtag ' + (isO ? 'o' : 'x') + '">' + (isO ? 'O' : 'X') + '</span>' +
+          '<span class="exchtx">' + fmtExplain(ch.text) + '</span>' +
+          (isAns ? '<span class="exchans">정답 ✓</span>' : '') +
+          '</li>';
+      }
+      h += '</ul></div>';
+    }
+    if (q.terms && q.terms.length) {
+      h += '<div class="exsec"><div class="exsub">어려운 단어·문법 풀이</div><ul class="extermlist">';
+      for (var i = 0; i < q.terms.length; i++) {
+        h += '<li><b>' + esc(q.terms[i][0]) + '</b><span>' + esc(q.terms[i][1]) + '</span></li>';
+      }
+      h += '</ul></div>';
+    }
+    if (cards.length) {
+      h += '<div class="exsec"><div class="exsub">관련 핵심 요약 카드</div><div class="excards">';
+      for (var c = 0; c < cards.length; c++) {
+        var cd = cards[c];
+        h += '<button class="excard" data-act="open-card" data-id="' + cd.id + '" aria-label="' + esc(cd.title) + ' 핵심 요약 카드 열기">' +
+          '<i class="dot" style="background:var(--s' + (cd.s + 1) + ')"></i>' +
+          '<span class="excard-t">' + esc(cd.title) + '</span>' +
+          '<span class="excard-go">요약 보기 →</span></button>';
+      }
+      h += '</div></div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- routing state ---------- */
+  var cur = {
+    screen: 'home', setId: null, n: 1, sheet: null,
+    wrongFilter: null, review: null,
+    subj: null, q: '', flashS: 'all', flashIdx: 0, flip: false, flashOnly: false,
+    flashToast: '', flashFrom: null, resetSet: null, wrongReset: null,
+    cardOpen: null, tableOpen: null
+  };
+
+  /* ---------- render: home ---------- */
+  function renderHome() {
+    var hs = homeStats();
+    var cards = SETS.map(function (set) {
+      var st = getState(set.id);
+      var answered = Object.keys(st.ans).length;
+      var wrong = countWrong(set, st);
+      var isMock = set.id === 'MID' || set.id === 'FIN';
+      var done = Math.round(answered / set.qs.length * 100);
+      var countHtml = st.last
+        ? st.last.total + '<span class="of">점</span>'
+        : answered + '<span class="of">/' + set.qs.length + '</span>';
+      var tags = '';
+      if (st.last) {
+        var good = st.last.total >= 70;
+        tags += '<span class="tag ' + (good ? 'ok' : 'bad') + '">' + (st.last.total >= 90 ? '최고' : good ? '좋아요' : '복습') + '</span>';
+      } else if (!wrong) {
+        tags += '<span class="tag">' + (answered ? '풀이 중' : '전체') + '</span>';
+      }
+      if (wrong) tags += '<span class="tag bad">오답 ' + wrong + '</span>';
+      return '<section class="card ycard' + (hasRecord(st) ? ' has-reset' : '') + '">' +
+        '<button class="ycard-main" data-act="open-set" data-id="' + set.id + '" aria-label="' + esc(set.label) + ' 열기">' +
+          '<div class="ytop">' +
+            '<span class="yr">' + esc(set.short) + '</span>' +
+            '<span class="kind' + (isMock ? ' extra' : '') + '">' + (isMock ? '모의' : '단원') + '</span>' +
+          '</div>' +
+          '<div class="ysub">' + esc(set.id === 'MID' ? '중간 대비' : set.id === 'FIN' ? '기말 대비' : set.sub.split(' · ')[0]) + '</div>' +
+          '<div class="bar"><i style="width:' + done + '%"></i></div>' +
+          '<div class="ymeta"><span class="count">' + countHtml + '</span><span class="ytags">' + tags + '</span></div>' +
+        '</button>' +
+        (hasRecord(st) ? '<button class="yreset" data-act="set-reset-open" data-set="' + set.id + '" aria-label="' + esc(set.label) + ' 풀이 기록 초기화"><span class="yreset-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-reset"></use></svg></span></button>' : '') +
+      '</section>';
+    }).join('');
+
+    return '<div class="screen home">' +
+      '<div class="app">' +
+        '<header class="home-head">' +
+          '<h1>능인중3 영어 1학기</h1>' +
+          '<p class="sub">공통 중3 영어 1학기 핵심 과정 · 자체 제작 문제 (출판사 미확정, 3월 교과서 배부 후 수정 가능)</p>' +
+        '</header>' +
+        '<section class="card sumcard">' +
+          '<div class="stats3">' +
+            '<div class="stat"><div class="sv">' + hs.answered + '<span class="of">/' + TOTAL_Q + '</span></div><div class="sl">푼 문제</div></div>' +
+            '<div class="stat"><div class="sv">' + (hs.acc === null ? '—' : hs.acc + '<span class="of">%</span>') + '</div><div class="sl">평균 정답률</div></div>' +
+            '<div class="stat"><div class="sv">' + hs.wrong + '</div><div class="sl">오답</div></div>' +
+          '</div>' +
+          '<button class="wrongbtn" data-act="wrongnote">' +
+            '<span class="wb-left"><svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>오답노트</span>' +
+            '<span class="wb-right">' + (hs.wrong ? hs.wrong + '문항' : '없음') + '<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></span>' +
+          '</button>' +
+        '</section>' +
+        '<section class="yearlist">' + cards + '</section>' +
+        '<p class="footnote">단원별 4세트(Lesson 1~4) + 중간·기말 대비 모의 2세트, 총 60문항 · 핵심 요약 ' + SUM.cards.length + '장 · 비교표 ' + SUM.tables.length + '개 · 암기카드 ' + SUM.flashcards.length + '장. 모든 문제와 지문은 직접 만든 자체 제작 자료예요.<br>이 GitHub Pages 버전은 푼 기록이 이 브라우저에만 저장돼요. Pickle 미니앱에서는 기기 간에 기록이 동기화됩니다.</p>' +
+        boardTabsHtml('home') +
+        (cur.sheet === 'setreset' ? renderSetResetSheet() : '') +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- render: exam ---------- */
+  function renderExam() {
+    var set = BY_ID[cur.setId];
+    var st = getState(set.id);
+    var q = set.qs[cur.n - 1];
+    var picked = st.ans[q.id];
+    var graded = !!st.graded[q.id];
+    var answer = q.answer;
+    var list = set.qs;
+    var idx = cur.n - 1;
+    var prev = idx > 0 ? list[idx - 1] : null;
+    var next = idx < list.length - 1 ? list[idx + 1] : null;
+    var lockedAll = st.submitted;
+    var reveal = graded || lockedAll;
+    var ci = colorIdx(set);
+
+    var optsHtml = q.choices.map(function (o, i) {
+      var v = i;
+      var cls = 'opt';
+      if (reveal) {
+        if (v === answer) cls += ' correct';
+        else if ((v + 1) === picked) cls += ' wrong';
+      } else if ((picked - 1) === v) {
+        cls += ' selected';
+      }
+      var icon = '';
+      if (reveal && v === answer) icon = '<svg class="glyph ico" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+      else if (reveal && (v + 1) === picked) icon = '<svg class="glyph ico" aria-hidden="true"><use href="#glyph-x"></use></svg>';
+      return '<button class="' + cls + '" data-act="pick" data-v="' + v + '" aria-pressed="' + ((picked - 1) === v) + '"' + ((graded || lockedAll) ? ' disabled' : '') + '>' +
+        '<span class="mark">' + MARKS[i] + '</span><span class="otx">' + esc(o) + '</span>' + icon + '</button>';
+    }).join('');
+
+    var pickedIdx = picked ? picked - 1 : null;
+    var fb = '';
+    if (graded) {
+      var ok = pickedIdx === answer;
+      fb = '<div class="feedback ' + (ok ? 'ok' : 'bad') + '">' +
+        '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + (ok ? 'check-circle' : 'alert-circle') + '"></use></svg>' +
+        (ok ? '정답입니다!' : '오답입니다 · 정답은 ' + MARKS[answer]) + '</div>';
+    } else if (lockedAll) {
+      fb = '<div class="feedback muted">미풀이 · 정답은 ' + MARKS[answer] + '</div>';
+    }
+    var expHtml = reveal ? explainBoxHtml(q, false) : '';
+
+    var hasRec = hasRecord(st);
+    var resetBtn = '<button class="pill reset" data-act="set-reset-open" data-set="' + set.id + '" aria-label="' + esc(set.label) + ' 풀이 기록 초기화"' + (hasRec ? '' : ' disabled') + '>초기화</button>';
+    var modebar;
+    if (lockedAll) {
+      modebar = '<div class="modebar"><div class="donebar"><span>모의고사 채점 완료</span><button data-act="result">결과 보기</button></div>' + resetBtn + '</div>';
+    } else {
+      var answeredCount = Object.keys(st.ans).length;
+      modebar = '<div class="modebar">' +
+        '<div class="seg" role="tablist" aria-label="학습 모드">' +
+          '<button role="tab" aria-selected="' + (st.mode === 'study') + '" class="' + (st.mode === 'study' ? 'on' : '') + '" data-act="mode" data-mode="study">공부 모드</button>' +
+          '<button role="tab" aria-selected="' + (st.mode === 'exam') + '" class="' + (st.mode === 'exam' ? 'on' : '') + '" data-act="mode" data-mode="exam">모의고사</button>' +
+        '</div>' +
+        resetBtn +
+        (st.mode === 'exam'
+          ? '<button class="pill primary" data-act="submit-open">제출</button>'
+          : '<button class="pill" data-act="result"' + (answeredCount ? '' : ' disabled') + '>결과 보기</button>') +
+      '</div>';
+    }
+
+    var html = '<div class="screen-exam">' +
+      '<div class="app">' +
+        '<div class="topbar">' +
+          '<button class="backbtn" data-act="home"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>홈</button>' +
+          '<div class="topmid"><div class="toptitle">' + esc(set.label) + '</div><div class="topsub">' + esc(set.sub) + '</div></div>' +
+        '</div>' +
+        modebar +
+        '<section class="card qcard">' +
+          '<div class="qmeta">' +
+            '<span class="subj-tag"><i class="dot" style="background:var(--s' + (ci + 1) + ')"></i>' + esc(q.tag) + '</span>' +
+            '<span class="qno">' + cur.n + ' / ' + set.qs.length + '</span>' +
+          '</div>' +
+          '<div class="stem">' + esc(q.prompt) + '</div>' +
+          '<div class="opts">' + optsHtml + '</div>' +
+          fb + expHtml +
+        '</section>' +
+      '</div>' +
+      '<nav class="navbar" aria-label="문항 이동">' +
+        '<div class="navbar-inner">' +
+          '<button class="navbtn" data-act="prev"' + (prev ? '' : ' disabled') + '><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>이전</button>' +
+          '<button class="navbtn mid" data-act="jump" aria-label="문항 번호 이동"><svg class="glyph" aria-hidden="true"><use href="#glyph-grid"></use></svg>' + cur.n + '<span class="of">/' + set.qs.length + '</span></button>' +
+          '<button class="navbtn primary" data-act="next"' + (next ? '' : ' disabled') + '>다음<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>' +
+        '</div>' +
+      '</nav>' +
+    '</div>';
+
+    if (cur.sheet === 'jump') html += renderJumpSheet();
+    if (cur.sheet === 'submit') html += renderSubmitSheet();
+    if (cur.sheet === 'setreset') html += renderSetResetSheet();
+    return html;
+  }
+
+  function renderJumpSheet() {
+    var set = BY_ID[cur.setId];
+    var st = getState(set.id);
+    var grid = set.qs.map(function (q, i) {
+      var n = i + 1;
+      var picked = st.ans[q.id];
+      var graded = !!st.graded[q.id];
+      var cls = 'gnum';
+      if (graded) {
+        cls += (picked - 1) === q.answer ? ' correct' : (picked ? ' wrong' : '');
+      } else if (picked) {
+        cls += ' picked';
+      }
+      if (n === cur.n) cls += ' cur';
+      return '<button class="' + cls + '" data-act="goto" data-n="' + n + '">' + n + '</button>';
+    }).join('');
+    return '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<section class="sheet" role="dialog" aria-label="문항 이동">' +
+        '<div class="sheet-inner">' +
+          '<div class="sheet-head"><h2>' + esc(set.label) + ' 문항 이동</h2><button class="backbtn" data-act="close-sheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>닫기</button></div>' +
+          '<div class="qgrid">' + grid + '</div>' +
+          '<div class="legend"><span><i class="lg ok"></i>맞음</span><span><i class="lg bad"></i>틀림</span><span><i class="lg picked"></i>선택(미채점)</span><span><i class="lg"></i>미풀이</span></div>' +
+          (st.mode === 'exam' && !st.submitted
+            ? '<div class="sheet-actions">' +
+                '<button class="bigbtn" data-act="set-reset-open" data-set="' + set.id + '"' + (hasRecord(st) ? '' : ' disabled') + '>풀이 기록 초기화</button>' +
+                '<button class="bigbtn primary" data-act="submit-open">제출하고 채점하기</button>' +
+              '</div>'
+            : '<button class="bigbtn" data-act="set-reset-open" data-set="' + set.id + '"' + (hasRecord(st) ? '' : ' disabled') + '>풀이 기록 초기화</button>') +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderSetResetSheet() {
+    var set = BY_ID[cur.resetSet];
+    if (!set) return '';
+    return '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<section class="sheet" role="dialog" aria-label="풀이 기록 초기화">' +
+        '<div class="sheet-inner">' +
+          '<div class="sheet-head"><h2>풀이 기록 초기화</h2><button class="backbtn" data-act="close-sheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>닫기</button></div>' +
+          '<p class="sheet-note">' + esc(set.label) + ' 풀이 기록(답안·점수·오답)을 초기화하고 처음부터 다시 풀까요? 다른 세트와 핵심 요약·암기카드 기록은 그대로 유지됩니다.</p>' +
+          '<div class="sheet-actions">' +
+            '<button class="bigbtn" data-act="close-sheet">취소</button>' +
+            '<button class="bigbtn primary" data-act="set-reset-confirm">초기화</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderWrongResetSheet() {
+    var wr = cur.wrongReset;
+    if (!wr) return '';
+    var title, note;
+    if (wr === 'all') {
+      title = '오답 전체 초기화';
+      note = '오답노트의 ' + totalWrong() + '개 틀린 문제를 모두 초기화할까요? 맞힌 문제·핵심 요약·암기카드 기록은 그대로 유지됩니다.';
+    } else {
+      var set = BY_ID[wr];
+      if (!set) return '';
+      title = '이 세트 오답 초기화';
+      note = esc(set.label) + '의 틀린 문제 ' + countWrong(set, getState(set.id)) + '개를 오답노트에서 초기화할까요? 맞힌 문제·점수 기록·핵심 요약·암기카드는 그대로 유지됩니다.';
+    }
+    return '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<section class="sheet" role="dialog" aria-label="' + title + '">' +
+        '<div class="sheet-inner">' +
+          '<div class="sheet-head"><h2>' + title + '</h2><button class="backbtn" data-act="close-sheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>닫기</button></div>' +
+          '<p class="sheet-note">' + note + '</p>' +
+          '<div class="sheet-actions">' +
+            '<button class="bigbtn" data-act="close-sheet">취소</button>' +
+            '<button class="bigbtn primary" data-act="wrong-reset-confirm">초기화</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderSubmitSheet() {
+    var set = BY_ID[cur.setId];
+    var st = getState(set.id);
+    var answered = Object.keys(st.ans).length;
+    var missing = set.qs.length - answered;
+    var msg = missing > 0
+      ? '아직 안 푼 ' + missing + '문항은 0점으로 처리됩니다. 제출하고 채점할까요?'
+      : set.qs.length + '문항을 모두 풀었습니다. 제출하고 채점할까요?';
+    return '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<section class="sheet" role="dialog" aria-label="모의고사 제출">' +
+        '<div class="sheet-inner">' +
+          '<div class="sheet-head"><h2>제출하고 채점</h2><button class="backbtn" data-act="close-sheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>닫기</button></div>' +
+          '<p class="sheet-note">' + msg + '</p>' +
+          '<div class="sheet-actions">' +
+            '<button class="bigbtn" data-act="close-sheet">계속 풀기</button>' +
+            '<button class="bigbtn primary" data-act="submit-confirm">제출·채점</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  /* ---------- render: result ---------- */
+  function renderResult() {
+    var set = BY_ID[cur.setId];
+    var st = getState(set.id);
+    var sm = summarize(set, st);
+    var good = sm.total >= 70;
+    var grid = set.qs.map(function (q, i) {
+      var n = i + 1, picked = st.ans[q.id], graded = !!st.graded[q.id];
+      var cls = 'gnum';
+      if (graded || st.submitted) {
+        if (!picked) cls += '';
+        else cls += (picked - 1) === q.answer ? ' correct' : ' wrong';
+      } else if (picked) cls += ' picked';
+      return '<button class="' + cls + '" data-act="review-goto" data-n="' + n + '">' + n + '</button>';
+    }).join('');
+
+    var actions = '';
+    if (sm.wrong > 0) actions += '<button class="bigbtn primary" data-act="retry-wrong">틀린 문제만 다시 풀기 (' + sm.wrong + ')</button>';
+    if (!st.submitted && sm.unanswered > 0) actions += '<button class="bigbtn" data-act="continue-exam">계속 풀기 (' + sm.unanswered + '문항 남음)</button>';
+    actions += '<button class="bigbtn" data-act="wrongnote">오답노트 보기</button>';
+    actions += '<div class="linkrow">' +
+      '<button class="linkbtn" data-act="reset-all">처음부터 다시 풀기</button>' +
+      '<button class="linkbtn" data-act="review-exam">문항 다시 보기</button>' +
+      '<button class="linkbtn" data-act="home">홈으로</button>' +
+    '</div>';
+
+    return '<div class="screen result">' +
+      '<div class="app">' +
+        '<div class="topbar">' +
+          '<button class="backbtn" data-act="home"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>홈</button>' +
+          '<div class="topmid"><div class="toptitle">' + esc(set.label) + ' 결과</div><div class="topsub">' + (st.submitted ? '모의고사 채점 결과' : '공부 모드 결과') + '</div></div>' +
+          '<span class="spacer"></span>' +
+        '</div>' +
+        '<section class="bcard">' +
+          '<div class="brow">' +
+            '<div class="big">' + sm.total + '<span>점</span></div>' +
+            '<span class="statustag ' + (good ? 'pass' : 'fail') + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-' + (good ? 'check-circle' : 'alert-circle') + '"></use></svg>' + (sm.total >= 90 ? '아주 잘했어요' : good ? '잘했어요' : '복습해요') + '</span>' +
+          '</div>' +
+          '<div class="bcap">' + set.qs.length + '문항 중 ' + sm.correct + '개 정답 · 오답 ' + sm.wrong + '개 · 미풀이 ' + sm.unanswered + '개</div>' +
+        '</section>' +
+        '<section class="card">' +
+          '<h2 class="ctitle">문항별 결과 (번호를 누르면 그 문제로 이동)</h2>' +
+          '<div class="qgrid">' + grid + '</div>' +
+          '<div class="legend"><span><i class="lg ok"></i>맞음</span><span><i class="lg bad"></i>틀림</span><span><i class="lg"></i>미풀이</span></div>' +
+        '</section>' +
+        '<section class="card">' +
+          '<div class="stats3">' +
+            '<div class="stat"><div class="sv">' + sm.correct + '</div><div class="sl">맞음</div></div>' +
+            '<div class="stat"><div class="sv">' + sm.wrong + '</div><div class="sl">틀림</div></div>' +
+            '<div class="stat"><div class="sv">' + sm.unanswered + '</div><div class="sl">미풀이</div></div>' +
+          '</div>' +
+          (sm.unanswered > 0 ? '<p class="note">미풀이 ' + sm.unanswered + '문항은 0점으로 처리되었습니다.</p>' : '') +
+        '</section>' +
+        '<div class="actions">' + actions + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- render: wrong note ---------- */
+  function wrongEntries() {
+    var out = [];
+    for (var i = 0; i < SETS.length; i++) {
+      var set = SETS[i], st = getState(set.id);
+      if (cur.wrongFilter !== null && cur.wrongFilter !== set.id) continue;
+      for (var j = 0; j < set.qs.length; j++) {
+        var q = set.qs[j], c = st.ans[q.id];
+        if (c && st.graded[q.id] && (c - 1) !== q.answer && !st.cleared[q.id]) {
+          out.push({ set: set, st: st, q: q });
+        }
+      }
+    }
+    return out;
+  }
+
+  function renderWrong() {
+    var entries = wrongEntries();
+    var groups = {};
+    var order = [];
+    entries.forEach(function (en) {
+      if (!groups[en.set.id]) { groups[en.set.id] = []; order.push(en.set.id); }
+      groups[en.set.id].push(en);
+    });
+    var chips = '<button class="chip' + (cur.wrongFilter === null ? ' on' : '') + '" data-act="wrong-filter" data-f="all">전체</button>' +
+      SETS.map(function (set) {
+        return '<button class="chip' + (cur.wrongFilter === set.id ? ' on' : '') + '" data-act="wrong-filter" data-f="' + set.id + '">' + esc(set.short) + '</button>';
+      }).join('');
+
+    var body;
+    if (!entries.length) {
+      body = '<section class="card empty">' +
+        '<h2>오답노트가 비어 있어요</h2>' +
+        '<p>문제를 풀고 틀린 문항이 생기면 여기에 세트별로 모입니다.</p>' +
+        '<button class="bigbtn primary" data-act="home">문제 풀이 보기</button>' +
+      '</section>';
+    } else {
+      body = order.map(function (sid) {
+        var set = BY_ID[sid];
+        var list = groups[sid];
+        var rows = list.map(function (en) {
+          var q = en.q;
+          var my = en.st.ans[q.id];
+          return '<div class="witem">' +
+            '<button class="wrow" data-act="open-wrong" data-set="' + set.id + '" data-n="' + q.id + '">' +
+              '<div class="wtop">' +
+                '<span class="subj-tag"><i class="dot" style="background:var(--s' + (colorIdx(set) + 1) + ')"></i>' + esc(q.tag) + '</span>' +
+                '<span class="wnum">' + q.id + '번</span>' +
+              '</div>' +
+              '<div class="wstem">' + esc(q.prompt) + '</div>' +
+              '<div class="wans">내 답 ' + MARKS[my - 1] + ' <span class="arrow">→</span> 정답 ' + MARKS[q.answer] + '</div>' +
+            '</button>' +
+            explainBoxHtml(q, true) +
+          '</div>';
+        }).join('');
+        return '<section class="card wgroup">' +
+          '<div class="wgroup-head"><h2 class="ctitle">' + esc(set.label) + '</h2>' +
+            '<div class="wgroup-r"><span class="wcount">' + list.length + '문항</span>' +
+            '<button class="wreset" data-act="wrong-reset-set" data-set="' + set.id + '" aria-label="' + esc(set.label) + ' 오답 초기화">이 세트 초기화</button></div>' +
+          '</div>' +
+          rows +
+        '</section>';
+      }).join('');
+    }
+
+    var totalW = totalWrong();
+    var resetTools = totalW > 0
+      ? '<div class="wnote-tools"><button class="wreset ground" data-act="wrong-reset-all">오답 전체 초기화</button></div>'
+      : '';
+
+    return '<div class="screen wrongnote">' +
+      '<div class="app">' +
+        '<div class="topbar">' +
+          '<button class="backbtn" data-act="home"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>홈</button>' +
+          '<div class="topmid"><div class="toptitle">오답노트</div><div class="topsub">' + entries.length + '문항' + (cur.wrongFilter !== null ? ' · ' + esc(BY_ID[cur.wrongFilter].short) : '') + '</div></div>' +
+          '<span class="spacer"></span>' +
+        '</div>' +
+        '<div class="chips" style="padding-top:2px">' + chips + '</div>' +
+        resetTools +
+        body +
+      '</div>' +
+      boardTabsHtml('wrongnote') +
+      (cur.sheet === 'wrongreset' ? renderWrongResetSheet() : '') +
+    '</div>';
+  }
+
+  /* ---------- render: wrong review ---------- */
+  function renderWrongReview() {
+    var r = cur.review;
+    var set = BY_ID[r.setId];
+    var st = getState(set.id);
+    var q = set.qs[r.n - 1];
+    var answer = q.answer;
+    var pick = r.pick;
+    var resolved = (pick - 1) === answer;
+    var wrongPick = pick && !resolved;
+    var cleared = !!st.cleared[q.id];
+
+    var optsHtml = q.choices.map(function (o, i) {
+      var v = i;
+      var cls = 'opt';
+      if (pick) {
+        if (v === answer) cls += ' correct';
+        else if ((v + 1) === pick) cls += ' wrong';
+      }
+      var icon = '';
+      if (pick && v === answer) icon = '<svg class="glyph ico" aria-hidden="true"><use href="#glyph-check"></use></svg>';
+      else if (pick && (v + 1) === pick) icon = '<svg class="glyph ico" aria-hidden="true"><use href="#glyph-x"></use></svg>';
+      return '<button class="' + cls + '" data-act="rpick" data-v="' + (v + 1) + '"' + (pick ? ' disabled' : '') + '>' +
+        '<span class="mark">' + MARKS[i] + '</span><span class="otx">' + esc(o) + '</span>' + icon + '</button>';
+    }).join('');
+
+    var fb;
+    if (resolved) {
+      fb = '<div class="feedback ok"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>맞혔어요! 오답노트에서 제거했어요.</div>';
+    } else if (wrongPick) {
+      fb = '<div class="feedback bad"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>아직 틀렸어요 · 정답은 ' + MARKS[answer] + '</div>';
+    } else {
+      fb = '<div class="feedback muted">정답을 다시 골라 보세요.</div>';
+    }
+    var expHtml = pick ? explainBoxHtml(q, false) : '';
+
+    var extra = '';
+    if (wrongPick) {
+      extra += '<button class="bigbtn" data-act="rretry">다시 시도</button>';
+      extra += '<button class="bigbtn" data-act="rclear">복습 완료로 표시</button>';
+    } else if (!resolved && !cleared) {
+      extra += '<button class="bigbtn" data-act="rclear">복습 완료로 표시</button>';
+    }
+    extra += '<button class="bigbtn primary" data-act="rclose">오답노트로 돌아가기</button>';
+
+    return '<div class="screen review">' +
+      '<div class="app">' +
+        '<div class="topbar">' +
+          '<button class="backbtn" data-act="rclose" aria-label="오답노트로"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>오답노트</button>' +
+          '<div class="topmid"><div class="toptitle">오답 다시 풀기</div><div class="topsub">' + esc(set.label) + ' · ' + q.id + '번</div></div>' +
+          '<span class="spacer"></span>' +
+        '</div>' +
+        '<section class="card qcard">' +
+          '<div class="qmeta">' +
+            '<span class="subj-tag"><i class="dot" style="background:var(--s' + (colorIdx(set) + 1) + ')"></i>' + esc(q.tag) + '</span>' +
+            '<span class="qno">' + q.id + '번</span>' +
+          '</div>' +
+          '<div class="stem">' + esc(q.prompt) + '</div>' +
+          '<div class="opts">' + optsHtml + '</div>' +
+          fb + expHtml +
+        '</section>' +
+        '<div class="review-actions">' + extra + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- actions ---------- */
+  function openSet(id) {
+    var set = BY_ID[id];
+    var st = getState(id);
+    cur.setId = id;
+    cur.sheet = null;
+    cur.n = 1;
+    var allDone = st.submitted;
+    if (!allDone) {
+      var gradedCount = 0;
+      for (var g = 0; g < set.qs.length; g++) { if (st.graded[set.qs[g].id]) gradedCount++; }
+      if (gradedCount >= set.qs.length) allDone = true;
+    }
+    if (allDone) { cur.screen = 'result'; render(); return; }
+    for (var i = 0; i < set.qs.length; i++) {
+      if (!st.ans[set.qs[i].id]) { cur.n = i + 1; break; }
+    }
+    cur.screen = 'exam';
+    render();
+  }
+
+  function setMode(mode) {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    if (st.submitted) return;
+    st.mode = mode;
+    if (mode === 'study') {
+      for (var n in st.ans) { if (st.ans[n]) st.graded[n] = 1; }
+    }
+    saveState(set.id);
+    render(true);
+  }
+
+  function pick(v) {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    var q = set.qs[cur.n - 1];
+    if (st.graded[q.id] || st.submitted) return;
+    st.ans[q.id] = v + 1;
+    if (st.mode === 'study') st.graded[q.id] = 1;
+    saveState(set.id);
+    render(true);
+  }
+
+  function move(delta) {
+    var set = BY_ID[cur.setId];
+    var next = cur.n + delta;
+    if (next >= 1 && next <= set.qs.length) { cur.n = next; cur.sheet = null; render(); }
+  }
+
+  function viewResult() {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    var sm = summarize(set, st);
+    if (sm.answered === 0) return;
+    st.last = { total: sm.total, ts: Date.now() };
+    saveState(set.id);
+    cur.sheet = null;
+    cur.screen = 'result';
+    render();
+  }
+
+  function submitExam() {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    for (var i = 0; i < set.qs.length; i++) {
+      var q = set.qs[i];
+      if (st.ans[q.id]) st.graded[q.id] = 1;
+    }
+    st.submitted = true;
+    st.mode = 'exam';
+    var sm = summarize(set, st);
+    st.last = { total: sm.total, ts: Date.now() };
+    saveState(set.id);
+    cur.sheet = null;
+    cur.screen = 'result';
+    render();
+  }
+
+  function retryWrong() {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    var first = null;
+    for (var i = 0; i < set.qs.length; i++) {
+      var q = set.qs[i];
+      if (st.ans[q.id] && st.graded[q.id] && (st.ans[q.id] - 1) !== q.answer && !st.cleared[q.id]) {
+        delete st.ans[q.id]; delete st.graded[q.id]; delete st.cleared[q.id];
+        if (first === null) first = i + 1;
+      }
+    }
+    st.submitted = false;
+    st.mode = 'study';
+    saveState(set.id);
+    cur.n = first || 1;
+    cur.sheet = null;
+    cur.screen = 'exam';
+    render();
+  }
+
+  function resetAll() {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    st.ans = {}; st.graded = {}; st.cleared = {};
+    st.submitted = false; st.last = null;
+    saveState(set.id);
+    cur.n = 1;
+    cur.sheet = null;
+    cur.screen = 'exam';
+    render();
+  }
+
+  function resetSetRecord(id) {
+    if (!id || !BY_ID[id]) return;
+    STATES[id] = normalizeState(null);
+    try { localStorage.removeItem(keyOf(id)); } catch (e) {}
+    cur.sheet = null;
+    cur.resetSet = null;
+    cur.review = null;
+    if (cur.screen === 'exam' && cur.setId === id) { cur.n = 1; }
+    render();
+  }
+
+  function clearWrongFor(set) {
+    var st = getState(set.id);
+    var changed = false;
+    for (var i = 0; i < set.qs.length; i++) {
+      var q = set.qs[i], c = st.ans[q.id];
+      if (c && st.graded[q.id] && (c - 1) !== q.answer && !st.cleared[q.id]) { st.cleared[q.id] = 1; changed = true; }
+    }
+    if (changed) saveState(set.id);
+  }
+
+  function confirmWrongReset() {
+    var wr = cur.wrongReset;
+    if (wr === 'all') {
+      for (var i = 0; i < SETS.length; i++) clearWrongFor(SETS[i]);
+      cur.wrongFilter = null;
+    } else if (wr && BY_ID[wr]) {
+      clearWrongFor(BY_ID[wr]);
+    }
+    cur.sheet = null;
+    cur.wrongReset = null;
+    render();
+  }
+
+  function continueExam() {
+    var set = BY_ID[cur.setId], st = getState(set.id);
+    for (var i = 0; i < set.qs.length; i++) {
+      if (!st.ans[set.qs[i].id]) { cur.n = i + 1; break; }
+    }
+    cur.screen = 'exam';
+    render();
+  }
+
+  function reviewExam() {
+    cur.n = 1;
+    cur.sheet = null;
+    cur.screen = 'exam';
+    render();
+  }
+
+  function openWrong(setId, n) {
+    cur.review = { setId: setId, n: n, pick: null };
+    cur.screen = 'wrongreview';
+    render();
+  }
+
+  function rpick(v) {
+    var r = cur.review;
+    if (!r || r.pick) return;
+    var set = BY_ID[r.setId], st = getState(set.id);
+    var q = set.qs[r.n - 1];
+    r.pick = v;
+    if ((v - 1) === q.answer) {
+      st.cleared[q.id] = 1;
+      saveState(set.id);
+    }
+    render(true);
+  }
+
+  function rclear() {
+    var r = cur.review;
+    if (!r) return;
+    var set = BY_ID[r.setId], st = getState(set.id);
+    st.cleared[r.n] = 1;
+    saveState(set.id);
+    cur.screen = 'wrongnote';
+    cur.review = null;
+    render();
+  }
+
+  /* ---------- board tab bar ---------- */
+  function boardTabsHtml(active) {
+    function t(b, label, glyph) {
+      var on = active === b;
+      return '<button class="tabbtn' + (on ? ' on' : '') + '" data-act="board" data-b="' + b + '" aria-current="' + (on ? 'page' : 'false') + '">' +
+        '<svg class="glyph" aria-hidden="true"><use href="#' + glyph + '"></use></svg>' + label + '</button>';
+    }
+    return '<nav class="tabbar" aria-label="보드 전환"><div class="tabbar-inner">' +
+      t('home', '문제 풀이', 'glyph-list') +
+      t('summary', '핵심 요약', 'glyph-book') +
+      t('wrongnote', '오답노트', 'glyph-bookmark') +
+      '</div></nav>';
+  }
+
+  /* ---------- summary board ---------- */
+  function sumStats() {
+    var done = doneMap(), fm = flashMap();
+    var d = 0, k = 0;
+    SUM.cards.forEach(function (c) { if (done[c.id]) d++; });
+    SUM.flashcards.forEach(function (f) { if (fm[f.id]) k++; });
+    return { done: d, total: SUM.cards.length, known: k, ftotal: SUM.flashcards.length };
+  }
+  function subjStats(s) {
+    var done = doneMap(), fm = flashMap();
+    var cards = SUM.cards.filter(function (c) { return c.s === s; });
+    var d = 0; cards.forEach(function (c) { if (done[c.id]) d++; });
+    var tbl = SUM.tables.filter(function (t) { return t.s === s; }).length;
+    var fl = SUM.flashcards.filter(function (f) { return f.s === s; });
+    var k = 0; fl.forEach(function (f) { if (fm[f.id]) k++; });
+    return { done: d, total: cards.length, tables: tbl, flashTotal: fl.length, flashKnown: k, allDone: cards.length > 0 && d === cards.length };
+  }
+  function toggleCard(id) {
+    var d = doneMap();
+    if (d[id]) delete d[id]; else d[id] = 1;
+    writeMap(SUM_DONE_KEY, d);
+    render(true);
+  }
+  function toggleSubject(s) {
+    var d = doneMap();
+    var cards = SUM.cards.filter(function (c) { return c.s === s; });
+    var all = cards.length > 0 && cards.every(function (c) { return !!d[c.id]; });
+    cards.forEach(function (c) { if (all) delete d[c.id]; else d[c.id] = 1; });
+    writeMap(SUM_DONE_KEY, d);
+    render(true);
+  }
+
+  function normText(s) { return String(s).replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function searchTerms(q) { return normText(q).split(' ').filter(Boolean); }
+  function allTermsIn(text, terms) {
+    var h = normText(text);
+    for (var i = 0; i < terms.length; i++) { if (h.indexOf(terms[i]) < 0) return false; }
+    return true;
+  }
+  function hl(text, q) {
+    var out = esc(text);
+    var terms = String(q).trim().split(/\s+/).filter(Boolean).map(function (w) {
+      return esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    });
+    terms.sort(function (a, b) { return b.length - a.length; });
+    terms.forEach(function (t) {
+      try { out = out.replace(new RegExp(t, 'gi'), function (m) { return '<mark class="hl">' + m + '</mark>'; }); } catch (e) {}
+    });
+    return out;
+  }
+
+  var TABLE_CHIP_MAX = 12;
+  function tableInnerHtml(t, q) {
+    var cell = function (v) { return q ? hl(v, q) : esc(v); };
+    var head = t.head || [];
+    var vc = (typeof t.vc === 'number') ? t.vc : -1;
+    var rows = t.rows.map(function (r) {
+      var chip = '';
+      var bodies = [];
+      for (var j = 1; j < r.length; j++) {
+        var v = r[j] == null ? '' : String(r[j]);
+        var lb = '<span class="crow-lb">' + cell(head[j] || '') + '</span>';
+        if (j === vc) {
+          if (v.length <= TABLE_CHIP_MAX) { chip = '<span class="crow-chip' + (/[0-9A-Za-z가-힣]/.test(v) ? '' : ' plain') + '">' + cell(v) + '</span>'; continue; }
+          bodies.push('<p class="crow-val">' + lb + cell(v) + '</p>');
+        } else {
+          bodies.push('<p class="crow-line">' + lb + cell(v) + '</p>');
+        }
+      }
+      return '<div class="crow">' +
+        '<div class="crow-head"><span class="crow-k">' + cell(r[0] == null ? '' : String(r[0])) + '</span>' + chip + '</div>' +
+        bodies.join('') +
+      '</div>';
+    }).join('');
+    return '<p class="tblhead">' + head.map(function (h) { return cell(h); }).join('<span class="tblhd" aria-hidden="true"> · </span>') + '</p>' +
+      '<div class="tblrows">' + rows + '</div>' +
+      (t.note ? '<p class="tnote">' + cell(t.note) + '</p>' : '');
+  }
+  function renderTableCard(t, q) {
+    var cell = function (v) { return q ? hl(v, q) : esc(v); };
+    return '<section class="card tablecard">' +
+      '<h3 class="tctitle">' + cell(t.title) + '</h3>' +
+      tableInnerHtml(t, q) +
+    '</section>';
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function cardTileHtml(c, idx) {
+    var d = !!doneMap()[c.id];
+    return '<section class="card ctile' + (d ? ' done' : '') + '">' +
+      '<button class="ctile-main" data-act="open-card" data-id="' + c.id + '" aria-label="' + esc(c.title) + ' 상세 보기' + (d ? ' (학습 완료)' : '') + '">' +
+        '<div class="tiletop"><span class="tcno">' + pad2(idx + 1) + '</span><span class="badge ' + c.badge + '">' + esc(c.badgeText) + '</span></div>' +
+        '<div class="ctile-title">' + esc(c.title) + '</div>' +
+      '</button>' +
+      (d ? '<span class="tilecheck" aria-hidden="true"><svg class="glyph"><use href="#glyph-check"></use></svg></span>' : '') +
+    '</section>';
+  }
+  function tableTileHtml(t, idx) {
+    var subj = SUM.subjects[t.s];
+    return '<section class="card ttile">' +
+      '<button class="ttile-main" data-act="open-table" data-id="' + t.id + '" aria-label="' + esc(t.title) + ' 비교표 보기">' +
+        '<div class="tiletop"><span class="tcno">' + pad2(idx + 1) + '</span><span class="ttsubj"><i class="dot" style="background:var(--s' + (t.s + 1) + ')"></i>' + esc(subj.short) + '</span></div>' +
+        '<div class="ttile-title">' + esc(t.title) + '</div>' +
+      '</button>' +
+    '</section>';
+  }
+  function renderCardSheet() {
+    var c = cardById(cur.cardOpen);
+    if (!c) return '';
+    var list = SUM.cards.filter(function (x) { return x.s === c.s; });
+    var idx = list.indexOf(c);
+    var subj = SUM.subjects[c.s];
+    var d = !!doneMap()[c.id];
+    return '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<section class="sheet" role="dialog" aria-label="' + esc(c.title) + '">' +
+        '<div class="sheet-inner">' +
+          '<div class="sheet-head">' +
+            '<div class="shmeta"><span class="badge ' + c.badge + '">' + esc(c.badgeText) + '</span>' +
+              '<span class="shsubj"><i class="dot" style="background:var(--s' + (c.s + 1) + ')"></i>' + esc(subj.short) + ' ' + esc(subj.name) + ' · ' + pad2(idx + 1) + '</span></div>' +
+            '<button class="backbtn" data-act="close-sheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>닫기</button>' +
+          '</div>' +
+          '<h3 class="shtitle">' + esc(c.title) + '</h3>' +
+          '<p class="one">' + esc(c.one) + '</p>' +
+          '<ul class="ptlist">' + c.points.map(function (p) { return '<li>' + fmtExplain(p) + '</li>'; }).join('') + '</ul>' +
+          '<div class="tipbox"><span class="tiplabel">헷갈리기 쉬운 포인트</span>' + fmtExplain(c.tip) + '</div>' +
+          '<div class="cardfoot"><span class="freq">' + esc(SUM.subjects[c.s].short) + ' 핵심 정리</span><span class="kwtags">' + (c.kw || []).map(function (k) { return '<span class="kwtag">#' + esc(k) + '</span>'; }).join('') + '</span></div>' +
+          '<button class="bigbtn ' + (d ? 'doneon' : 'primary') + '" data-act="toggle-card" data-id="' + c.id + '" aria-pressed="' + d + '">' + (d ? '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>학습 완료됨 · 다시 누르면 해제' : '학습 완료로 표시') + '</button>' +
+        '</div>' +
+      '</section>';
+  }
+  function renderTableSheet() {
+    var t = null;
+    for (var i = 0; i < SUM.tables.length; i++) { if (SUM.tables[i].id === cur.tableOpen) t = SUM.tables[i]; }
+    if (!t) return '';
+    var subj = SUM.subjects[t.s];
+    var idx = SUM.tables.indexOf(t);
+    return '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<section class="sheet" role="dialog" aria-label="' + esc(t.title) + '">' +
+        '<div class="sheet-inner">' +
+          '<div class="sheet-head">' +
+            '<div class="shmeta"><span class="badge high">비교표 ' + pad2(idx + 1) + '</span><span class="shsubj"><i class="dot" style="background:var(--s' + (t.s + 1) + ')"></i>' + esc(subj.short) + ' ' + esc(subj.name) + '</span></div>' +
+            '<button class="backbtn" data-act="close-sheet" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>닫기</button>' +
+          '</div>' +
+          '<h3 class="shtitle">' + esc(t.title) + '</h3>' +
+          tableInnerHtml(t, '') +
+        '</div>' +
+      '</section>';
+  }
+  function renderSearchResults(q) {
+    var terms = searchTerms(q);
+    var cards = [], tables = [], flashes = [];
+    SUM.cards.forEach(function (c) {
+      var hay = c.title + ' ' + c.one + ' ' + c.points.join(' ') + ' ' + c.tip + ' ' + (c.kw || []).join(' ') + ' ' + SUM.subjects[c.s].name + ' ' + SUM.subjects[c.s].short;
+      if (allTermsIn(hay, terms)) cards.push(c);
+    });
+    SUM.tables.forEach(function (t) {
+      var hay = t.title + ' ' + t.head.join(' ') + ' ' + t.rows.map(function (r) { return r.join(' '); }).join(' ') + ' ' + (t.note || '') + ' ' + (t.kw || []).join(' ') + ' ' + SUM.subjects[t.s].name;
+      if (allTermsIn(hay, terms)) tables.push(t);
+    });
+    SUM.flashcards.forEach(function (f) {
+      var hay = f.q + ' ' + f.a + ' ' + SUM.subjects[f.s].name;
+      if (allTermsIn(hay, terms)) flashes.push(f);
+    });
+    if (!cards.length && !tables.length && !flashes.length) {
+      return '<section class="card empty"><h2>검색 결과가 없어요</h2>' +
+        '<p>"' + esc(q) + '"와 일치하는 요약 카드·비교표·암기카드가 없어요. 다른 키워드로 찾아보세요.</p>' +
+        '<div class="suggestrow" style="justify-content:center">' +
+          ['수동태', '현재완료', '간접의문문', '사역동사', '과거완료', '분사구문'].map(function (w) {
+            return '<button class="suggest" data-act="search-suggest" data-q="' + w + '">' + w + '</button>';
+          }).join('') +
+        '</div>' +
+      '</section>';
+    }
+    var html = '<p class="searchmeta">"' + esc(q) + '" <span class="q">검색 결과 · 요약 카드 ' + cards.length + ' · 비교표 ' + tables.length + ' · 암기카드 ' + flashes.length + '</span></p>';
+    if (cards.length) {
+      html += '<div class="sechead"><h2>요약 카드</h2><span class="cnt">' + cards.length + '개</span></div>';
+      html += cards.map(function (c) {
+        var subj = SUM.subjects[c.s];
+        return '<section class="card resultcard" style="margin-bottom:10px">' +
+          '<div class="wtop"><span class="subj-tag"><i class="dot" style="background:var(--s' + (c.s + 1) + ')"></i>' + esc(subj.short) + ' ' + esc(subj.name) + '</span><span class="badge ' + c.badge + '">' + esc(c.badgeText) + '</span></div>' +
+          '<h3 class="tctitle" style="margin-top:4px">' + hl(c.title, q) + '</h3>' +
+          '<p class="one" style="margin-top:4px">' + hl(c.one, q) + '</p>' +
+          '<div class="tipbox"><span class="tiplabel">헷갈리기 쉬운 포인트</span>' + hl(c.tip, q) + '</div>' +
+          '<div class="linkrow" style="justify-content:flex-start;margin-top:2px"><button class="linkbtn" style="padding-left:0" data-act="open-card" data-id="' + c.id + '">요약 카드 자세히 보기 →</button></div>' +
+        '</section>';
+      }).join('');
+    }
+    if (tables.length) {
+      html += '<div class="sechead"><h2>비교표</h2><span class="cnt">' + tables.length + '개</span></div>';
+      tables.forEach(function (t) { html += renderTableCard(t, q); html += '<div style="height:10px"></div>'; });
+    }
+    if (flashes.length) {
+      html += '<div class="sechead"><h2>암기카드</h2><span class="cnt">' + flashes.length + '장</span></div>';
+      html += flashes.map(function (f) {
+        var subj = SUM.subjects[f.s];
+        return '<section class="card" style="margin-bottom:8px">' +
+          '<div class="wtop"><span class="subj-tag"><i class="dot" style="background:var(--s' + (f.s + 1) + ')"></i>' + esc(subj.short) + ' ' + esc(subj.name) + '</span><span class="wnum">암기카드</span></div>' +
+          '<div class="qline">' + hl(f.q, q) + '</div>' +
+          '<div class="fca">' + hl(f.a, q) + '</div>' +
+        '</section>';
+      }).join('');
+    }
+    return html;
+  }
+  function updateSearchUI() {
+    var normal = document.getElementById('sumnormal');
+    var res = document.getElementById('sumresults');
+    if (!normal || !res) return;
+    var q = (cur.q || '').trim();
+    if (!q) {
+      normal.hidden = false; res.hidden = true; res.innerHTML = '';
+    } else {
+      normal.hidden = true; res.hidden = false; res.innerHTML = renderSearchResults(q);
+    }
+  }
+
+  function renderSummary() {
+    var ss = sumStats();
+    var pct = ss.total ? Math.round(ss.done / ss.total * 100) : 0;
+    var subjHtml = SUM.subjects.map(function (subj, i) {
+      var st = subjStats(i);
+      var sp = st.total ? Math.round(st.done / st.total * 100) : 0;
+      return '<section class="card subjcard">' +
+        '<button class="subjbtn" data-act="open-subject" data-s="' + i + '" aria-label="' + esc(subj.short) + ' ' + esc(subj.name) + ' 핵심 카드 열기">' +
+          '<div class="subjtop"><span class="subjs"><i class="dot" style="background:var(--s' + (i + 1) + ')"></i>' + esc(subj.short) + '</span><span class="subjpct">' + sp + '%</span></div>' +
+          '<div class="subjtitle">' + esc(subj.name) + '</div>' +
+          '<div class="bar"><i style="width:' + sp + '%;background:var(--s' + (i + 1) + ')"></i></div>' +
+          '<div class="subjmeta">카드 ' + st.done + '/' + st.total + ' · 비교표 ' + st.tables + '</div>' +
+          '<div class="subjmeta">암기카드 ' + st.flashTotal + '장 · 외움 ' + st.flashKnown + '</div>' +
+        '</button>' +
+        '<div class="subjfoot">' +
+          '<button class="donebtn' + (st.allDone ? ' on' : '') + '" data-act="toggle-subject" data-s="' + i + '" aria-pressed="' + st.allDone + '" aria-label="' + esc(subj.short) + ' 학습 완료"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>' + (st.allDone ? '완료됨' : '완료') + '</button>' +
+          '<button class="donebtn" data-act="open-flash" data-s="' + i + '" aria-label="' + esc(subj.short) + ' 암기카드 열기">암기 →</button>' +
+        '</div>' +
+      '</section>';
+    }).join('');
+
+    function fctile(s, label, name, total, known) {
+      var p = total ? Math.round(known / total * 100) : 0;
+      return '<button class="card fctile" data-act="open-flash" data-s="' + s + '" aria-label="' + name + ' 암기카드 ' + total + '장">' +
+        '<div class="fctop"><span class="fcsubj">' + label + '</span><span class="fcpct">' + p + '%</span></div>' +
+        '<div class="fcname">' + name + '</div>' +
+        '<div class="bar"><i style="width:' + p + '%"></i></div>' +
+        '<div class="fcmeta">' + total + '장 · 외움 ' + known + '</div>' +
+      '</button>';
+    }
+    var flashTiles = fctile('all', '전체', '모든 단원', ss.ftotal, ss.known) + SUM.subjects.map(function (subj, i) {
+      var fst = subjStats(i);
+      return fctile(i, esc(subj.short), esc(subj.name), fst.flashTotal, fst.flashKnown);
+    }).join('');
+
+    var tableLinks = SUM.tables.map(function (t, i) { return tableTileHtml(t, i); }).join('');
+
+    var normal = '<div id="sumnormal"' + ((cur.q || '').trim() ? ' hidden' : '') + '>' +
+      '<section class="card sumcard overallcard">' +
+        '<div class="stats3">' +
+          '<div class="stat"><div class="sv">' + ss.done + '<span class="of">/' + ss.total + '</span></div><div class="sl">핵심 카드 완료</div></div>' +
+          '<div class="stat"><div class="sv">' + ss.known + '<span class="of">/' + ss.ftotal + '</span></div><div class="sl">암기카드 외웠음</div></div>' +
+          '<div class="stat"><div class="sv">' + SUM.tables.length + '</div><div class="sl">비교표</div></div>' +
+        '</div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="overallnote"><span>학습 완료 ' + pct + '%</span><span>핵심 카드 ' + ss.total + '장 · 암기카드 ' + ss.ftotal + '장</span></div>' +
+      '</section>' +
+      '<div class="sechead"><h2>단원별 핵심 카드</h2><span class="cnt">4단원</span></div>' +
+      '<div class="subjgrid">' + subjHtml + '</div>' +
+      '<div class="sechead"><h2>암기카드 플립 학습</h2><span class="cnt">' + ss.ftotal + '장 · 외웠음 ' + ss.known + '</span></div>' +
+      '<div class="fcgrid">' + flashTiles + '</div>' +
+      '<div class="sechead"><h2>문법 비교표</h2><span class="cnt">' + SUM.tables.length + '개 비교표</span></div>' +
+      '<div class="tblgrid">' + tableLinks + '</div>' +
+      '<p class="footnote">공통 중3 영어 1학기 핵심 과정 · 자체 제작 요약 (출판사 미확정, 3월 교과서 배부 후 수정 가능)</p>' +
+    '</div>';
+
+    var q = (cur.q || '').trim();
+    var results = '<div id="sumresults"' + (q ? '' : ' hidden') + '>' + (q ? renderSearchResults(q) : '') + '</div>';
+
+    return '<div class="screen summary">' +
+      '<div class="app">' +
+        '<header class="summary-head"><h1>핵심 요약</h1><p class="sub">4단원 핵심 카드 ' + ss.total + '장 · 비교표 ' + SUM.tables.length + '개 · 암기카드 ' + ss.ftotal + '장</p></header>' +
+        '<div class="searchwrap">' +
+          '<span class="searchicon"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg></span>' +
+          '<input id="sumsearch" class="searchbox" type="search" placeholder="검색: 수동태, 현재완료, 간접의문문, 사역동사" autocomplete="off" enterkeyhint="search" aria-label="키워드 빠른 검색" value="' + esc(cur.q || '') + '">' +
+          '<button class="searchclear" data-act="search-clear" aria-label="검색어 지우기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+        '</div>' +
+        normal + results +
+      '</div>' +
+      boardTabsHtml('summary') +
+    '</div>';
+  }
+
+  function renderSubject() {
+    var s = cur.subj;
+    var subj = SUM.subjects[s];
+    var st = subjStats(s);
+    var pct = st.total ? Math.round(st.done / st.total * 100) : 0;
+    var cards = SUM.cards.filter(function (c) { return c.s === s; }).map(function (c, i) { return cardTileHtml(c, i); }).join('');
+    var tables = SUM.tables.filter(function (t) { return t.s === s; }).map(function (t) { return tableTileHtml(t, SUM.tables.indexOf(t)); }).join('');
+
+    return '<div class="screen subject">' +
+      '<div class="app">' +
+        '<div class="topbar">' +
+          '<button class="backbtn" data-act="board" data-b="summary"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>핵심 요약</button>' +
+          '<div class="topmid"><div class="toptitle">' + esc(subj.short) + ' ' + esc(subj.name) + '</div><div class="topsub">핵심 카드 ' + st.total + '장 · 비교표 ' + st.tables + '개</div></div>' +
+        '</div>' +
+        '<section class="card subject-progress">' +
+          '<div class="subjtop"><span class="subjname"><i class="dot" style="background:var(--s' + (s + 1) + ')"></i>학습 완료 ' + st.done + '/' + st.total + '</span><span class="subjpct">' + pct + '%</span></div>' +
+          '<div class="bar"><i style="width:' + pct + '%;background:var(--s' + (s + 1) + ')"></i></div>' +
+          '<p class="subjintro">' + esc(subj.intro) + '</p>' +
+          '<button class="donebtn' + (st.allDone ? ' on' : '') + '" data-act="toggle-subject" data-s="' + s + '" aria-pressed="' + st.allDone + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>' + (st.allDone ? '단원 완료됨' : '이 단원 학습 완료') + '</button>' +
+        '</section>' +
+        '<div class="sechead"><h2>핵심 요약 카드</h2><span class="cnt">' + st.total + '장</span></div>' +
+        '<div class="cardgrid">' + cards + '</div>' +
+        (tables ? '<div class="sechead"><h2>문법 비교표</h2><span class="cnt">' + st.tables + '개</span></div><div class="tblgrid">' + tables + '</div>' : '') +
+        '<button class="bigbtn primary" style="margin-top:14px" data-act="open-flash" data-s="' + s + '">이 단원 암기카드 풀기 (' + st.flashTotal + '장)</button>' +
+      '</div>' +
+      boardTabsHtml('summary') +
+    '</div>';
+  }
+
+  /* ---------- flashcards ---------- */
+  function flashList() {
+    var arr = SUM.flashcards.slice();
+    if (cur.flashS !== 'all' && cur.flashS !== null && cur.flashS !== undefined) {
+      arr = arr.filter(function (f) { return f.s === Number(cur.flashS); });
+    }
+    if (cur.flashOnly) {
+      var fm = flashMap();
+      arr = arr.filter(function (f) { return !fm[f.id]; });
+    }
+    return arr;
+  }
+  function flashMark(v) {
+    var list = flashList();
+    var card = list[cur.flashIdx];
+    if (!card) return;
+    var fm = flashMap();
+    if (v === 'known') fm[card.id] = 1; else delete fm[card.id];
+    writeMap(FLASH_KEY, fm);
+    cur.flashToast = (v === 'known') ? '알아요! 다음 카드로 넘어가요.' : '헷갈려요 — 다시 볼 카드로 남겨 뒀어요.';
+    cur.flip = false;
+    if (cur.flashOnly && v === 'known') {
+      var newLen = flashList().length;
+      cur.flashIdx = newLen ? Math.min(cur.flashIdx, newLen - 1) : 0;
+    } else if (list.length > 1) {
+      cur.flashIdx = (cur.flashIdx + 1) % list.length;
+    }
+    render(true);
+  }
+  function renderFlash() {
+    var list = flashList();
+    var fm = flashMap();
+    var knownTotal = 0;
+    list.forEach(function (f) { if (fm[f.id]) knownTotal++; });
+    if (cur.flashIdx >= list.length) cur.flashIdx = list.length ? list.length - 1 : 0;
+    if (cur.flashIdx < 0) cur.flashIdx = 0;
+    var card = list.length ? list[cur.flashIdx] : null;
+    var chips = '<button class="chip' + (cur.flashS === 'all' ? ' on' : '') + '" data-act="flash-filter" data-s="all">전체</button>' +
+      SUM.subjects.map(function (subj, i) {
+        return '<button class="chip' + (cur.flashS === i ? ' on' : '') + '" data-act="flash-filter" data-s="' + i + '">' + esc(subj.short) + '</button>';
+      }).join('');
+    var body;
+    if (!card) {
+      body = '<section class="card empty"><h2>다시 볼 카드가 없어요</h2><p>이 범위의 암기카드를 모두 외웠어요. 필터를 바꾸거나 전체 카드를 다시 봐요.</p><button class="bigbtn primary" data-act="flash-only">전체 카드 보기</button></section>';
+    } else {
+      body = '<button class="flashcard' + (cur.flip ? ' flipped' : '') + '" data-act="flash-flip" aria-live="polite">' +
+          '<span class="fside">' + (cur.flip ? '정답' : '문제') + '</span>' +
+          (cur.flip ? '<span class="fa">' + esc(card.a) + '</span>' : '<span class="fq">' + esc(card.q) + '</span>') +
+        '</button>' +
+        '<p class="flashhint">' + (cur.flip ? '카드를 다시 탭하면 문제로 돌아가요' : '카드를 탭하면 정답이 보여요') + '</p>' +
+        '<div class="flashactions">' +
+          '<button class="bigbtn" data-act="flash-mark" data-v="again">헷갈려요</button>' +
+          '<button class="bigbtn primary" data-act="flash-mark" data-v="known">알아요</button>' +
+        '</div>' +
+        '<div class="flashnav">' +
+          '<button class="bigbtn" data-act="flash-prev">이전</button>' +
+          '<span class="flashpos">' + (cur.flashIdx + 1) + ' / ' + list.length + '</span>' +
+          '<button class="bigbtn" data-act="flash-next">다음</button>' +
+        '</div>' +
+        '<p class="flashmeta">이 범위 ' + list.length + '장 · 알아요 ' + knownTotal + '장 · 헷갈려요 ' + (list.length - knownTotal) + '장</p>' +
+        (cur.flashToast ? '<p class="flashtoast">' + esc(cur.flashToast) + '</p>' : '');
+    }
+    return '<div class="screen flash">' +
+      '<div class="app">' +
+        '<div class="topbar">' +
+          '<button class="backbtn" data-act="flash-back"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>' + (cur.flashFrom && cur.flashFrom.screen === 'subject' ? esc(SUM.subjects[cur.flashFrom.s].short) : '핵심 요약') + '</button>' +
+          '<div class="topmid"><div class="toptitle">암기카드</div><div class="topsub">' + (cur.flashS === 'all' ? '전체 단원' : esc(SUM.subjects[cur.flashS].short) + ' ' + esc(SUM.subjects[cur.flashS].name)) + '</div></div>' +
+        '</div>' +
+        '<div class="chips" style="padding-top:2px">' + chips + '<button class="chip' + (cur.flashOnly ? ' on' : '') + '" data-act="flash-only">헷갈려요만</button></div>' +
+        body +
+      '</div>' +
+      boardTabsHtml('summary') +
+    '</div>';
+  }
+
+  /* ---------- render dispatcher ---------- */
+  function render(keepScroll) {
+    var app = document.getElementById('app');
+    var html;
+    if (cur.screen === 'home') html = renderHome();
+    else if (cur.screen === 'exam') html = renderExam();
+    else if (cur.screen === 'result') html = renderResult();
+    else if (cur.screen === 'wrongnote') html = renderWrong();
+    else if (cur.screen === 'wrongreview') html = renderWrongReview();
+    else if (cur.screen === 'summary') html = renderSummary();
+    else if (cur.screen === 'subject') html = renderSubject();
+    else if (cur.screen === 'flash') html = renderFlash();
+    else html = renderHome();
+    if (cur.screen === 'home' && cur.sheet === 'setreset') html += renderSetResetSheet();
+    if (cur.screen === 'wrongnote' && cur.sheet === 'wrongreset') html += renderWrongResetSheet();
+    if (cur.cardOpen) html += renderCardSheet();
+    if ((cur.screen === 'summary' || cur.screen === 'subject') && cur.tableOpen) html += renderTableSheet();
+    var sheetEl = app.querySelector ? app.querySelector('.sheet') : null;
+    var sheetTop = sheetEl ? sheetEl.scrollTop : 0;
+    app.innerHTML = html;
+    if (sheetTop) {
+      var newSheet = app.querySelector ? app.querySelector('.sheet') : null;
+      if (newSheet) newSheet.scrollTop = sheetTop;
+    }
+    if (!keepScroll) {
+      try { window.scrollTo(0, 0); } catch (e) {}
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+
+    if (act === 'home') { cur.screen = 'home'; cur.sheet = null; cur.review = null; cur.resetSet = null; cur.wrongReset = null; cur.cardOpen = null; cur.tableOpen = null; render(); return; }
+    if (act === 'open-set') { openSet(el.getAttribute('data-id')); return; }
+    if (act === 'wrongnote') { cur.screen = 'wrongnote'; cur.wrongFilter = null; cur.sheet = null; cur.review = null; cur.resetSet = null; cur.wrongReset = null; cur.cardOpen = null; cur.tableOpen = null; render(); return; }
+    if (act === 'set-reset-open') {
+      var sid = el.getAttribute('data-set');
+      if (cur.screen === 'result') { cur.resetSet = sid; cur.sheet = 'setreset'; render(true); }
+      else { cur.resetSet = sid; cur.sheet = 'setreset'; render(true); }
+      return;
+    }
+    if (act === 'set-reset-confirm') { resetSetRecord(cur.resetSet); if (cur.screen === 'result') { cur.screen = 'home'; render(); } return; }
+    if (act === 'wrong-reset-all') { cur.wrongReset = 'all'; cur.sheet = 'wrongreset'; render(true); return; }
+    if (act === 'wrong-reset-set') { cur.wrongReset = el.getAttribute('data-set'); cur.sheet = 'wrongreset'; render(true); return; }
+    if (act === 'wrong-reset-confirm') { confirmWrongReset(); return; }
+    if (act === 'mode') { setMode(el.getAttribute('data-mode')); return; }
+    if (act === 'pick') { pick(Number(el.getAttribute('data-v'))); return; }
+    if (act === 'jump') { cur.sheet = 'jump'; render(true); return; }
+    if (act === 'close-sheet') { cur.sheet = null; cur.resetSet = null; cur.wrongReset = null; cur.cardOpen = null; cur.tableOpen = null; render(true); return; }
+    if (act === 'goto') { cur.n = Number(el.getAttribute('data-n')); cur.sheet = null; render(); return; }
+    if (act === 'review-goto') { cur.n = Number(el.getAttribute('data-n')); cur.screen = 'exam'; cur.sheet = null; render(); return; }
+    if (act === 'prev') { move(-1); return; }
+    if (act === 'next') { move(1); return; }
+    if (act === 'result') { viewResult(); return; }
+    if (act === 'submit-open') { cur.sheet = 'submit'; render(true); return; }
+    if (act === 'submit-confirm') { submitExam(); return; }
+    if (act === 'retry-wrong') { retryWrong(); return; }
+    if (act === 'reset-all') { resetAll(); return; }
+    if (act === 'continue-exam') { continueExam(); return; }
+    if (act === 'review-exam') { reviewExam(); return; }
+    if (act === 'wrong-filter') {
+      var f = el.getAttribute('data-f');
+      cur.wrongFilter = (f === 'all') ? null : f;
+      render();
+      return;
+    }
+    if (act === 'open-wrong') { openWrong(el.getAttribute('data-set'), Number(el.getAttribute('data-n'))); return; }
+    if (act === 'rpick') { rpick(Number(el.getAttribute('data-v'))); return; }
+    if (act === 'rretry') { if (cur.review) { cur.review.pick = null; render(true); } return; }
+    if (act === 'rclear') { rclear(); return; }
+    if (act === 'rclose') { cur.screen = 'wrongnote'; cur.review = null; render(); return; }
+
+    if (act === 'board') {
+      var b = el.getAttribute('data-b');
+      cur.sheet = null; cur.review = null; cur.resetSet = null; cur.wrongReset = null; cur.cardOpen = null; cur.tableOpen = null;
+      if (b === 'home') cur.screen = 'home';
+      else if (b === 'summary') cur.screen = 'summary';
+      else if (b === 'wrongnote') { cur.screen = 'wrongnote'; cur.wrongFilter = null; }
+      render();
+      return;
+    }
+
+    if (act === 'open-subject') { cur.subj = Number(el.getAttribute('data-s')); cur.screen = 'subject'; cur.cardOpen = null; cur.tableOpen = null; render(); return; }
+    if (act === 'open-card') { cur.cardOpen = el.getAttribute('data-id'); cur.tableOpen = null; render(true); return; }
+    if (act === 'open-table') { cur.tableOpen = el.getAttribute('data-id'); cur.cardOpen = null; render(true); return; }
+    if (act === 'toggle-card') { toggleCard(el.getAttribute('data-id')); return; }
+    if (act === 'toggle-subject') { toggleSubject(Number(el.getAttribute('data-s'))); return; }
+    if (act === 'search-clear') {
+      cur.q = '';
+      var si = document.getElementById('sumsearch');
+      if (si) { si.value = ''; if (si.focus) si.focus(); }
+      updateSearchUI();
+      return;
+    }
+    if (act === 'search-suggest') {
+      cur.q = el.getAttribute('data-q') || '';
+      var si2 = document.getElementById('sumsearch');
+      if (si2) si2.value = cur.q;
+      updateSearchUI();
+      return;
+    }
+    if (act === 'open-flash') {
+      var fs = el.getAttribute('data-s');
+      cur.flashS = (fs === 'all' || fs === null || fs === undefined) ? 'all' : Number(fs);
+      cur.flashIdx = 0; cur.flip = false; cur.flashOnly = false; cur.flashToast = '';
+      cur.flashFrom = (cur.screen === 'subject') ? { screen: 'subject', s: cur.subj } : { screen: 'summary' };
+      cur.cardOpen = null; cur.tableOpen = null;
+      cur.screen = 'flash';
+      render();
+      return;
+    }
+    if (act === 'flash-filter') {
+      var ffs = el.getAttribute('data-s');
+      cur.flashS = (ffs === 'all') ? 'all' : Number(ffs);
+      cur.flashIdx = 0; cur.flip = false; cur.flashToast = '';
+      render(true);
+      return;
+    }
+    if (act === 'flash-only') { cur.flashOnly = !cur.flashOnly; cur.flashIdx = 0; cur.flip = false; cur.flashToast = ''; render(true); return; }
+    if (act === 'flash-flip') { cur.flip = !cur.flip; cur.flashToast = ''; render(true); return; }
+    if (act === 'flash-prev') {
+      var plist = flashList();
+      if (plist.length) { cur.flashIdx = (cur.flashIdx - 1 + plist.length) % plist.length; cur.flip = false; cur.flashToast = ''; render(true); }
+      return;
+    }
+    if (act === 'flash-next') {
+      var nlist = flashList();
+      if (nlist.length) { cur.flashIdx = (cur.flashIdx + 1) % nlist.length; cur.flip = false; cur.flashToast = ''; render(true); }
+      return;
+    }
+    if (act === 'flash-mark') { flashMark(el.getAttribute('data-v')); return; }
+    if (act === 'flash-back') {
+      if (cur.flashFrom && cur.flashFrom.screen === 'subject') { cur.subj = cur.flashFrom.s; cur.screen = 'subject'; }
+      else cur.screen = 'summary';
+      render();
+      return;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'sumsearch') {
+      cur.q = e.target.value || '';
+      updateSearchUI();
+    }
+  });
+
+  window.addEventListener('storage', function () {
+    STATES = {};
+    render(true);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
