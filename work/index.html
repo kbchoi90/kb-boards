@@ -24,6 +24,7 @@
       --muted: #6B7280;
       --sk: #D73F4C;
       --mm: #2563EB;
+      --otp: #16A34A;
       --chip-bg: #EEF1F6;
       --chip-text: #374151;
       --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.06);
@@ -112,6 +113,7 @@
 
     .dot.sk { background: var(--sk); }
     .dot.mm { background: var(--mm); }
+    .dot.otp { background: var(--otp); }
 
     .grid {
       display: grid;
@@ -185,7 +187,7 @@
         <h1>SK F&amp;U</h1>
         <p>SK F&amp;U · 메타엠 사내 포털 바로가기</p>
       </div>
-      <span class="count">7개</span>
+      <span class="count">8개</span>
     </header>
 
     <section class="section" aria-label="SK F&amp;U">
@@ -236,6 +238,17 @@
           <img class="icon" src="meta-m-icon.png" alt="" width="40" height="40" />
           <span class="name">Meta-M 교육</span>
           <span class="host">edu.meta-m.co.kr</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="인증 도구">
+      <h2 class="sec-title"><span class="dot otp"></span>인증 도구 (OTP)</h2>
+      <div class="grid">
+        <a class="tile otp" href="googleauthenticator://">
+          <img class="icon" src="google-auth-icon.png" alt="" width="40" height="40" />
+          <span class="name">Google OTP</span>
+          <span class="host">앱 바로 열기</span>
         </a>
       </div>
     </section>
