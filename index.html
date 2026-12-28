@@ -37,9 +37,30 @@
 
     .wrap { max-width: 480px; margin: 0 auto; }
 
-    .head { padding: 4px 4px 18px; }
+    .head { padding: 4px 4px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .head h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
     .head p { margin: 5px 0 0; font-size: 13px; color: var(--quiet); }
+
+    .refresh-btn {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--quiet);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(20, 26, 46, 0.05);
+      -webkit-appearance: none;
+    }
+
+    .refresh-btn:active { transform: scale(0.92); background: var(--card-press); }
 
     .cards { display: flex; flex-direction: column; gap: 12px; }
 
@@ -80,8 +101,11 @@
 <body>
   <div class="wrap">
     <header class="head">
-      <h1>내 보드</h1>
-      <p>주식 지표 보드 · SK F&amp;U 보드 · 능인중3 영어 1학기 · Google OTP</p>
+      <div>
+        <h1>내 보드</h1>
+        <p>주식 지표 보드 · SK F&amp;U 보드 · 능인중3 영어 1학기 · Google OTP</p>
+      </div>
+      <button id="refreshBtn" class="refresh-btn" type="button" aria-label="새로고침" title="새로고침">↻</button>
     </header>
 
     <main class="cards">
@@ -122,5 +146,16 @@
       </a>
     </main>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('refreshBtn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var u = new URL(location.href);
+        u.searchParams.set('r', Date.now());
+        location.replace(u.toString());
+      });
+    })();
+  </script>
 </body>
 </html>
