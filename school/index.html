@@ -146,90 +146,101 @@
 
     .member-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    @media (min-width: 600px) {
-      .member-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
     }
 
     .member-card {
       appearance: none;
       width: 100%;
-      text-align: left;
+      min-width: 0;
+      text-align: center;
       background: var(--surface);
       border: 1.5px solid var(--line);
-      border-radius: 16px;
-      padding: 12px 13px;
+      border-radius: 15px;
+      padding: 10px 5px 9px;
       box-shadow: var(--shadow);
       cursor: pointer;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 6px;
       transition: transform 0.12s ease-out, border-color 0.15s ease, background-color 0.15s ease;
       font-family: inherit;
       color: var(--text);
     }
 
-    .member-card:active { transform: scale(0.97); }
-    .member-card.active[data-tone="blue"] { background: var(--blue-bg); border-color: #93c5fd; }
-    .member-card.active[data-tone="amber"] { background: var(--amber-bg); border-color: #fcd34d; }
-    .member-card.active[data-tone="mint"] { background: var(--mint-bg); border-color: #6ee7b7; }
-    .member-card.active[data-tone="violet"] { background: var(--violet-bg); border-color: #c4b5fd; }
+    .member-card:active { transform: scale(0.96); }
+    .member-card.active[data-tone="blue"] { background: #f5f9ff; border-color: #93c5fd; }
+    .member-card.active[data-tone="amber"] { background: #fffbf0; border-color: #fcd34d; }
+    .member-card.active[data-tone="mint"] { background: #f2fbf7; border-color: #6ee7b7; }
+    .member-card.active[data-tone="violet"] { background: #f8f5ff; border-color: #c4b5fd; }
 
-    .member-head {
-      display: flex;
+    .member-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .member-name {
-      font-size: 15.5px;
+      justify-content: center;
+      min-width: 48px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
     }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .dot.blue { background: var(--blue-dot); }
-    .dot.amber { background: var(--amber-dot); }
-    .dot.mint { background: var(--mint-dot); }
-    .dot.violet { background: var(--violet-dot); }
+    .member-badge.blue { background: var(--blue-bg); }
+    .member-badge.amber { background: var(--amber-bg); }
+    .member-badge.mint { background: var(--mint-bg); }
+    .member-badge.violet { background: var(--violet-bg); }
 
     .member-meta {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--muted);
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    .member-stats {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
+    .member-stat-box {
+      width: 100%;
+      padding: 6px 2px;
+      border-radius: 10px;
+      background: var(--fill);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+    .member-stat-box.has-urgent {
+      background: var(--red-bg);
+      border: 1px solid var(--red-line);
+    }
+    .member-stat-num { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .member-stat-box.has-urgent .member-stat-num { color: var(--red-text); }
+    .member-stat-lbl { font-size: 10px; font-weight: 700; color: var(--muted); }
+    .member-stat-box.has-urgent .member-stat-lbl { color: #b91c1c; }
+    .member-sub-stat { font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    .meal-section-head {
+      padding: 11px 14px 4px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
     }
-
-    .urgent-dot {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--red-bg);
-      color: var(--red-text);
-      font-size: 10.5px;
-      font-weight: 800;
-    }
+    .meal-row { padding: 10px 14px 12px; border-bottom: 1px solid #eef2f7; }
+    .meal-row:last-child { border-bottom: none; }
+    .meal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .meal-date { font-size: 13px; font-weight: 800; color: var(--text); }
+    .meal-kcal { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .meal-menu { font-size: 12.5px; color: var(--text); line-height: 1.45; }
+    .sub-spacer { height: 10px; }
 
     .filter-row {
       display: flex;
@@ -484,7 +495,7 @@
     <div class="tab-inner">
       <button type="button" class="tab-btn active" data-tab="today">오늘</button>
       <button type="button" class="tab-btn" data-tab="notices">공지</button>
-      <button type="button" class="tab-btn" data-tab="schedule">일정</button>
+      <button type="button" class="tab-btn" data-tab="schedule">급식·일정</button>
       <button type="button" class="tab-btn" data-tab="links">연동</button>
     </div>
   </nav>
@@ -493,10 +504,27 @@
     const DATA = {
       updatedAt: "2027년 1월 2일 토요일 · 마지막 확인 1/1 16:45",
       members: [
-        { id: "yuri", name: "유리", meta: "경북여고 3 · 예비 고3", tone: "blue" },
-        { id: "yuna", name: "유나", meta: "경북여고 1 · 예비 고1", tone: "amber" },
-        { id: "hs", name: "현석", meta: "능인중 3 · 예비 중3", tone: "mint" },
-        { id: "parent", name: "학부모", meta: "공통 · 신청 프로그램", tone: "violet" }
+        { id: "yuri", name: "유리", meta: "경북여고 3", tone: "blue" },
+        { id: "yuna", name: "유나", meta: "경북여고 1", tone: "amber" },
+        { id: "hs", name: "현석", meta: "능인중 3", tone: "mint" },
+        { id: "parent", name: "학부모", meta: "공통 신청", tone: "violet" }
+      ],
+      meals: [
+        {
+          school: "능인중학교",
+          member: "hs",
+          note: "나이스 공식 식단 · 다음 주(1/4~1/8)",
+          items: [
+            { date: "01/04(월)", kcal: "1,321.5 kcal", menu: "흰쌀밥, 크림스파게티, 북어무국, 등갈비 김치찜, 김파래볶음, 열무김치, 국화빵(팥1, 슈크림1)" },
+            { date: "01/05(화)", kcal: "1,302.2 kcal", menu: "현미밥, 남도어탕(칼국수), 상추부추겉절이, 김치볶음, 오리소금구이, 직화후랑크/머스타드, 생과일(배1)" }
+          ]
+        },
+        {
+          school: "경북여자고등학교",
+          member: "yuri",
+          note: "겨울방학 기간 (1/2~1/31) · 등록된 급식 없음",
+          items: []
+        }
       ],
       tasks: [
         {
@@ -671,6 +699,18 @@
           member: "yuri", platform: "리로스쿨",
           title: "EBS 고교 교재 무상 지원 1학기 1차 마감 (18:00)",
           desc: "EBSi 개별 신청 (대상 해당 시)"
+        },
+        {
+          dm: "2/5", dw: "금 · D-34", today: false,
+          member: "yuri", platform: "나이스",
+          title: "경북여고 졸업식 · 종업식",
+          desc: "2/6~2/28 학년말방학 · 2/7 설날"
+        },
+        {
+          dm: "2/6", dw: "토 · D-35", today: false,
+          member: "hs", platform: "나이스",
+          title: "능인중 설 연휴 (2/6~2/8 · 2/9 대체공휴일)",
+          desc: "1/7~2/28 봄방학 기간 중"
         }
       ],
       platforms: [
@@ -686,7 +726,7 @@
     const TAB_TITLES = {
       today: "오늘 챙길 것",
       notices: "최신 공지 · 가정통신문",
-      schedule: "다가오는 학사 · 신청 일정",
+      schedule: "나이스 급식 · 학사일정",
       links: "학교 플랫폼 바로가기"
     };
 
@@ -719,17 +759,17 @@
         const urgentCnt = openTasks.filter(t => t.badgeType === "urgent").length;
         const noticeCnt = DATA.notices.filter(n => n.member === m.id).length;
         const active = filterMember === m.id ? " active" : "";
+        const statLabel = urgentCnt > 0 ? `마감 ${urgentCnt}` : "할 일";
+        const statNum = `${openTasks.length}건`;
         return `
           <button type="button" class="member-card${active}" data-member="${m.id}" data-tone="${m.tone}">
-            <div class="member-head">
-              <span class="member-name">${esc(m.name)}</span>
-              <span class="dot ${m.tone}" aria-hidden="true"></span>
-            </div>
+            <span class="member-badge ${m.tone}">${esc(m.name)}</span>
             <div class="member-meta">${esc(m.meta)}</div>
-            <div class="member-stats">
-              <span>할 일 ${openTasks.length} · 공지 ${noticeCnt}</span>
-              ${urgentCnt > 0 ? `<span class="urgent-dot">마감 ${urgentCnt}</span>` : ""}
+            <div class="member-stat-box${urgentCnt > 0 ? " has-urgent" : ""}">
+              <span class="member-stat-num">${statNum}</span>
+              <span class="member-stat-lbl">${statLabel}</span>
             </div>
+            <div class="member-sub-stat">공지 ${noticeCnt}</div>
           </button>
         `;
       }).join("");
@@ -803,30 +843,56 @@
 
     function renderSchedule() {
       const host = document.getElementById("tab-schedule");
-      const list = DATA.schedule.filter(s => filterMember === "all" || s.member === filterMember);
-      if (!list.length) {
-        host.innerHTML = `<div class="panel"><div class="empty">다가오는 일정이 없어요.</div></div>`;
-        return;
-      }
-      host.innerHTML = `<div class="panel">` + list.map(s => {
-        const m = memberMap[s.member];
-        return `
-          <div class="sched-row">
-            <div class="date-box${s.today ? " is-today" : ""}">
-              <div class="dm">${esc(s.dm)}</div>
-              <div class="dw">${esc(s.dw)}</div>
-            </div>
-            <div class="item-body">
-              <div class="tag-row">
-                <span class="pill ${m.tone}">${esc(m.name)}</span>
-                <span class="pill gray">${esc(s.platform)}</span>
-              </div>
-              <div class="item-title">${esc(s.title)}</div>
-              <div class="item-desc">${esc(s.desc)}</div>
-            </div>
+      const mealList = DATA.meals.filter(g => {
+        if (filterMember === "all" || filterMember === "parent") return true;
+        if (filterMember === "yuna") return g.member === "yuri";
+        return g.member === filterMember;
+      });
+      const mealsHtml = mealList.map(g => `
+        <div class="panel">
+          <div class="meal-section-head">
+            <span>${esc(g.school)} 급식</span>
+            <span class="pill gray">나이스</span>
           </div>
-        `;
-      }).join("") + `</div>`;
+          ${g.items.length
+            ? g.items.map(it => `
+                <div class="meal-row">
+                  <div class="meal-top">
+                    <span class="meal-date">${esc(it.date)}</span>
+                    <span class="meal-kcal">${esc(it.kcal)}</span>
+                  </div>
+                  <div class="meal-menu">${esc(it.menu)}</div>
+                </div>
+              `).join("")
+            : `<div class="empty">${esc(g.note)}</div>`}
+        </div>
+        <div class="sub-spacer"></div>
+      `).join("");
+
+      const list = DATA.schedule.filter(s => filterMember === "all" || s.member === filterMember);
+      const schedHtml = list.length
+        ? `<div class="panel">` + list.map(s => {
+            const m = memberMap[s.member];
+            return `
+              <div class="sched-row">
+                <div class="date-box${s.today ? " is-today" : ""}">
+                  <div class="dm">${esc(s.dm)}</div>
+                  <div class="dw">${esc(s.dw)}</div>
+                </div>
+                <div class="item-body">
+                  <div class="tag-row">
+                    <span class="pill ${m.tone}">${esc(m.name)}</span>
+                    <span class="pill gray">${esc(s.platform)}</span>
+                  </div>
+                  <div class="item-title">${esc(s.title)}</div>
+                  <div class="item-desc">${esc(s.desc)}</div>
+                </div>
+              </div>
+            `;
+          }).join("") + `</div>`
+        : `<div class="panel"><div class="empty">다가오는 일정이 없어요.</div></div>`;
+
+      host.innerHTML = mealsHtml + schedHtml;
     }
 
     function renderLinks() {
