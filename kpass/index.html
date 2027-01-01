@@ -408,15 +408,10 @@
 
     <div class="month-tabs" id="monthTabs" role="tablist" aria-label="월 선택"></div>
 
-    <section class="summary-card" aria-label="월별 현황">
+    <section class="summary-card" aria-label="월별 현황" style="padding: 12px 14px;">
       <div class="summary-top">
         <span class="month-chip" id="monthLabel">2026년 12월 가족별 환급</span>
         <span class="status-badge" id="statusBadge">정산 중 · 12/31 대기</span>
-      </div>
-      <div class="total-sub">
-        <span>총 <strong id="totalTrips">106회</strong></span>
-        <span>요금 <strong id="totalFare">119,850원</strong></span>
-        <span>달성 <strong id="reachedCount">4/4명</strong></span>
       </div>
     </section>
 
@@ -496,13 +491,6 @@
       badge.textContent = data.statusText;
       badge.className = "status-badge" + (data.settled ? " done" : "");
 
-      const totalTrips = data.members.reduce((s, m) => s + (m.trips || 0), 0);
-      const totalFare = data.members.reduce((s, m) => s + (m.fare || 0), 0);
-      const reached = data.members.filter(m => (m.trips || 0) >= 15).length;
-
-      document.getElementById("totalTrips").textContent = fmt(totalTrips) + "회";
-      document.getElementById("totalFare").textContent = fmt(totalFare) + "원";
-      document.getElementById("reachedCount").textContent = reached + "/" + data.members.length + "명";
       document.getElementById("noticeBox").textContent = data.notice || "";
 
       const grid = document.getElementById("memberGrid");
