@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f6fa" />
+  <title>모두의카드 가족 보드</title>
+  <link rel="icon" type="image/png" href="kpass-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="kpass-icon.png" />
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --line: #e4e9f2;
+      --text: #182235;
+      --muted: #64748b;
+      --mint-bg: #e9f8f1;
+      --mint-text: #166534;
+      --mint-bar: #34d399;
+      --blue-bg: #edf4ff;
+      --blue-text: #1d4ed8;
+      --blue-bar: #60a5fa;
+      --amber-bg: #fef6e4;
+      --amber-text: #92400e;
+      --pink-bg: #fdeff4;
+      --pink-text: #9d174d;
+      --violet-bg: #f3effe;
+      --violet-text: #5b21b6;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 10px calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 2px;
+    }
+
+    .refresh-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      -webkit-appearance: none;
+    }
+
+    .refresh-btn:active { transform: scale(0.92); }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cycle-pill {
+      flex-shrink: 0;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .month-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 1px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .month-tab {
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .month-tab.active {
+      background: var(--blue-bg);
+      border-color: #bfd6ff;
+      color: var(--blue-text);
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .month-chip {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-text);
+    }
+
+    .status-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-badge.done {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .total-amount {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .total-amount span {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 2px;
+    }
+
+    .total-sub {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-sub strong { color: var(--text); font-weight: 700; }
+
+    /* 4 vertical columns side by side */
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 11px 6px 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .t-blue { background: var(--blue-bg); color: var(--blue-text); }
+    .t-pink { background: var(--pink-bg); color: var(--pink-text); }
+    .t-violet { background: var(--violet-bg); color: var(--violet-text); }
+    .t-mint { background: var(--mint-bg); color: var(--mint-text); }
+
+    .name {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .pill {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+    }
+
+    .pill.wait {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .refund-box {
+      width: 100%;
+      padding: 7px 2px;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .refund-num {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .refund-cap {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .vbar-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vbar-track {
+      width: 100%;
+      max-width: 58px;
+      height: 7px;
+      border-radius: 999px;
+      background: #edf1f7;
+      overflow: hidden;
+    }
+
+    .vbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--blue-bar);
+    }
+
+    .vbar-fill.ok { background: var(--mint-bar); }
+
+    .stat-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-row strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .stat-row .tiny {
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .latest {
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .latest strong {
+      display: block;
+      color: #475569;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid #c7dbff;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topnav">
+      <a class="back" href="../">‹ 내 보드</a>
+      <button id="refreshBtn" class="refresh-btn" type="button" aria-label="새로고침" title="새로고침">↻</button>
+    </div>
+
+    <header>
+      <div class="title-group">
+        <h1>모두의카드 가족 보드</h1>
+        <p class="subtitle" id="updatedAt">마지막 확인: 2027-01-01 20:30</p>
+      </div>
+      <div class="cycle-pill">매일 10:30</div>
+    </header>
+
+    <div class="month-tabs" id="monthTabs" role="tablist" aria-label="월 선택"></div>
+
+    <section class="summary-card" aria-label="합계 요약">
+      <div class="summary-top">
+        <span class="month-chip" id="monthLabel">2026년 12월 예상 적립금</span>
+        <span class="status-badge" id="statusBadge">정산 중 · 12/31 대기</span>
+      </div>
+      <div class="total-amount" id="totalRefund">47,160<span>원</span></div>
+      <div class="total-sub">
+        <span>총 <strong id="totalTrips">106회</strong></span>
+        <span>요금 <strong id="totalFare">119,850원</strong></span>
+        <span>달성 <strong id="reachedCount">4/4명</strong></span>
+      </div>
+    </section>
+
+    <section class="cols" id="memberGrid" aria-label="가족 4명 현황"></section>
+
+    <section class="notice" id="noticeBox"></section>
+
+    <a class="btn" href="https://korea-pass.kr/join/login.do" target="_blank" rel="noopener noreferrer">모두의카드 열기</a>
+  </main>
+
+  <script>
+    const STORE = {
+      updatedAt: "2027-01-01 20:30",
+      defaultMonth: "2026-12",
+      months: {
+        "2026-12": {
+          label: "2026년 12월",
+          short: "12월",
+          statusText: "정산 중 · 12/31 대기",
+          settled: false,
+          notice: "2026년 12월분은 아직 4명 모두 12/31 이용분과 최종 정산 확인 전이에요. 매일 오전 10:30경 자동으로 다시 확인해 업데이트해요.",
+          members: [
+            { name: "기봉", initial: "기", tone: "t-blue", trips: 45, fare: 67500, refund: 34650, latest: "12/30" },
+            { name: "유리", initial: "유", tone: "t-pink", trips: 15, fare: 13000, refund: 3620, latest: "12/29" },
+            { name: "유나", initial: "나", tone: "t-violet", trips: 26, fare: 22350, refund: 4980, latest: "12/30" },
+            { name: "현석", initial: "현", tone: "t-mint", trips: 20, fare: 17000, refund: 3910, latest: "12/29" }
+          ]
+        },
+        "2027-01": {
+          label: "2027년 1월",
+          short: "1월",
+          statusText: "집계 시작",
+          settled: false,
+          notice: "2027년 1월 이용 내역은 아직 반영 전이에요. 최대 14일 지연 반영되니 매일 오전 10:30경 올라오는 대로 바로 채워 둘게요.",
+          members: [
+            { name: "기봉", initial: "기", tone: "t-blue", trips: 0, fare: 0, refund: 0, latest: "-" },
+            { name: "유리", initial: "유", tone: "t-pink", trips: 0, fare: 0, refund: 0, latest: "-" },
+            { name: "유나", initial: "나", tone: "t-violet", trips: 0, fare: 0, refund: 0, latest: "-" },
+            { name: "현석", initial: "현", tone: "t-mint", trips: 0, fare: 0, refund: 0, latest: "-" }
+          ]
+        }
+      }
+    };
+
+    function fmt(n) { return Number(n || 0).toLocaleString("ko-KR"); }
+
+    const monthKeys = Object.keys(STORE.months).sort();
+    let selectedMonth = (() => {
+      try {
+        const saved = localStorage.getItem("kpass_hub_month");
+        if (saved && STORE.months[saved]) return saved;
+      } catch (e) {}
+      return STORE.defaultMonth;
+    })();
+
+    function selectMonth(key) {
+      if (!STORE.months[key]) return;
+      selectedMonth = key;
+      try { localStorage.setItem("kpass_hub_month", key); } catch (e) {}
+      render();
+    }
+
+    function render() {
+      document.getElementById("updatedAt").textContent = "마지막 확인: " + STORE.updatedAt;
+
+      const tabsEl = document.getElementById("monthTabs");
+      tabsEl.innerHTML = monthKeys.map(k => {
+        const m = STORE.months[k];
+        const active = k === selectedMonth ? " active" : "";
+        return `<button class="month-tab${active}" role="tab" aria-selected="${k === selectedMonth}" onclick="selectMonth('${k}')">${m.label || k}</button>`;
+      }).join("");
+
+      const data = STORE.months[selectedMonth];
+      document.getElementById("monthLabel").textContent = data.label + " 예상 적립금";
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = data.statusText;
+      badge.className = "status-badge" + (data.settled ? " done" : "");
+
+      const totalRefund = data.members.reduce((s, m) => s + (m.refund || 0), 0);
+      const totalTrips = data.members.reduce((s, m) => s + (m.trips || 0), 0);
+      const totalFare = data.members.reduce((s, m) => s + (m.fare || 0), 0);
+      const reached = data.members.filter(m => (m.trips || 0) >= 15).length;
+
+      document.getElementById("totalRefund").innerHTML = fmt(totalRefund) + "<span>원</span>";
+      document.getElementById("totalTrips").textContent = fmt(totalTrips) + "회";
+      document.getElementById("totalFare").textContent = fmt(totalFare) + "원";
+      document.getElementById("reachedCount").textContent = reached + "/" + data.members.length + "명";
+      document.getElementById("noticeBox").textContent = data.notice || "";
+
+      const grid = document.getElementById("memberGrid");
+      grid.innerHTML = data.members.map(m => {
+        const ok = (m.trips || 0) >= 15;
+        const pct = Math.min(100, Math.round(((m.trips || 0) / 15) * 100));
+        return `
+          <article class="col-card">
+            <div class="avatar ${m.tone || "t-blue"}">${m.initial}</div>
+            <div class="name">${m.name}</div>
+            <span class="pill${ok ? "" : " wait"}">${ok ? "달성" : Math.max(0, 15 - (m.trips || 0)) + "회 남음"}</span>
+
+            <div class="refund-box">
+              <div class="refund-num">${fmt(m.refund)}원</div>
+              <div class="refund-cap">적립</div>
+            </div>
+
+            <div class="vbar-wrap">
+              <div class="vbar-track">
+                <div class="vbar-fill${ok ? " ok" : ""}" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="stat-group">
+              <div class="stat-row">
+                <span class="tiny">이용</span>
+                <strong>${fmt(m.trips)}회</strong>
+              </div>
+              <div class="stat-row">
+                <span class="tiny">요금</span>
+                <strong>${fmt(m.fare)}원</strong>
+              </div>
+            </div>
+
+            <div class="latest">
+              최신
+              <strong>${m.latest || "-"}</strong>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", function () {
+      const u = new URL(location.href);
+      u.searchParams.set("r", Date.now());
+      location.replace(u.toString());
+    });
+
+    render();
+  </script>
+</body>
+</html>
