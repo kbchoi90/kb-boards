@@ -135,7 +135,7 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       background: #e9eff7;
       padding: 4px;
@@ -143,14 +143,17 @@
       margin-bottom: 14px;
     }
     .tab-btn {
-      min-height: 40px;
+      min-height: 44px;
+      padding: 0 2px;
       border: 0;
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -326,6 +329,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" type="button" data-tab="summary">요약</button>
       <button class="tab-btn" type="button" data-tab="history">1,000km 기록</button>
+      <button class="tab-btn" type="button" data-tab="fuel">주유·연비</button>
       <button class="tab-btn" type="button" data-tab="inspect">점검·검사</button>
     </nav>
 
@@ -468,6 +472,75 @@
           </table>
         </div>
         <div class="note">연비는 계기판 표시 기준이며 일부 사진은 저속 정차 수치(예: 12-01 1.3 km/L)예요. 맨 위 2027-01-02 행은 MYBOX 사진이 아니라 기아 앱 홈 화면 캡처에서 읽은 값(주행가능 436 km)이에요.</div>
+      </div>
+    </section>
+
+    <!-- 주유·연비 -->
+    <section id="tab-fuel" class="panel">
+      <div class="card">
+        <h2>주유·연비 요약</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="k">총 주유금액 (2회 · 휘발유)</div>
+            <div class="v">120,000원</div>
+          </div>
+          <div class="info-item">
+            <div class="k">총 주유량</div>
+            <div class="v">약 68.03L</div>
+          </div>
+          <div class="info-item">
+            <div class="k">평균 단가</div>
+            <div class="v">약 1,764원/L</div>
+          </div>
+          <div class="info-item">
+            <div class="k">실연비 기준점</div>
+            <div class="v">51,548 km · 2027-01-03</div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>다음 주유 때부터 실연비가 계산돼요</strong><br />
+          다음 주유 때 <b>금액 · 단가 · 현재 누적 km</b>만 알려 주시면, 직전 주유(51,548 km) 대비 달린 거리로 실제 연비(km/L)와 km당 유류비를 자동으로 계산해 여기에 쌓아 드려요.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>주유 기록 (최신순)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>주유일</th>
+                <th>금액</th>
+                <th>단가</th>
+                <th>주유량</th>
+                <th>누적 km</th>
+                <th>실연비</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2027-01-03</td>
+                <td class="km-strong">60,000원</td>
+                <td>1,749원/L</td>
+                <td class="km-strong">약 34.31L</td>
+                <td>51,548</td>
+                <td>다음 주유부터 계산</td>
+              </tr>
+              <tr>
+                <td>2026-12-26 (토)</td>
+                <td class="km-strong">60,000원</td>
+                <td>1,779원/L</td>
+                <td class="km-strong">약 33.73L</td>
+                <td>미기록</td>
+                <td>미산출</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          주유량은 <b>금액 ÷ 단가</b>로 계산했어요 — 60,000 ÷ 1,749 = 34.3053L(약 34.31L) · 60,000 ÷ 1,779 = 33.7268L(약 33.73L). 합계는 반올림 전 값의 합 68.0321L → 약 68.03L, 평균 단가는 120,000원 ÷ 68.03L = 약 1,764원/L예요.<br />
+          2026-12-26 주유 당시 누적 km가 기록되지 않아 그 탱크(12-26 → 01-03)의 실연비는 계산하지 않았어요. 01-03(51,548 km)을 기준점으로 두고 다음 주유부터 실연비와 km당 유류비를 계산해 쌓습니다.
+        </div>
       </div>
     </section>
 
